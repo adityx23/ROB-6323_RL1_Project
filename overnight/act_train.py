@@ -6,8 +6,9 @@ Shared recipe (same as the pi0.5 runs): batch 32, 15k steps, AdamW, peak lr 5e-5
 cosine decay to 5e-6, grad clip 1.0, no EMA, action chunk 10 (executed 5 at eval). ACT's ResNet backbone
 uses 1/5 of the lr (ACT's usual backbone split), on the same schedule.
 
-ocbs : local/ocb_stack (OCBench block-double-task2). Arm actions are trained as deltas from the chunk-start
-       joint positions (state[:6]), the same transform pi0.5 uses; gripper stays absolute.
+ocbs : local/ocb_stack (single-prompt OCBench block stacking).
+diverse : local/ocb_diverse_1k (colored prompts). The prompt is encoded as a one-hot environment-state input,
+          since ACT has no native language encoder. Both use front + wrist images and arm-delta targets.
 """
 
 from __future__ import annotations
@@ -29,6 +30,8 @@ from lerobot.configs.types import FeatureType, PolicyFeature
 BENCH = {
     "ocbs": dict(repo="local/ocb_stack", images=["observation.images.front", "observation.images.wrist"],
                  one_hot=False, arm_delta=True),
+    "diverse": dict(repo="local/ocb_diverse_1k", images=["observation.images.front", "observation.images.wrist"],
+                    one_hot=True, arm_delta=True),
 }
 
 
@@ -51,10 +54,20 @@ def main():
     ap.add_argument("--max-hours", type=float, default=7.0)
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--save-every", type=int, default=1000)
+    ap.add_argument("--resume-from", help="continue weights and step schedule from an ACT run directory")
     a = ap.parse_args()
     t_start = time.time()
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    start_step = 0
+    resume_dir = pathlib.Path(a.resume_from) if a.resume_from else None
+    if resume_dir is not None:
+        progress_path = resume_dir / "progress.json"
+        if not progress_path.is_file() or not (resume_dir / "policy" / "config.json").is_file():
+            raise FileNotFoundError(f"Expected progress.json and policy/config.json under {resume_dir}")
+        start_step = int(json.loads(progress_path.read_text())["step"])
+        if start_step >= a.steps:
+            raise ValueError(f"Resume step {start_step} is already at or beyond target step {a.steps}")
     B = BENCH[a.bench]
     meta = LeRobotDatasetMetadata(B["repo"])
     fps = meta.fps
@@ -94,15 +107,22 @@ def main():
     cfg = ACTConfig(chunk_size=a.chunk, n_action_steps=a.n_action_steps, input_features=in_feats,
                     output_features={"action": PolicyFeature(FeatureType.ACTION, (adim,))},
                     optimizer_lr=a.lr, optimizer_lr_backbone=a.lr / 5, device="cuda")
-    policy = ACTPolicy(cfg, dataset_stats=stats).cuda().train()
+    if resume_dir is None:
+        policy = ACTPolicy(cfg, dataset_stats=stats).cuda().train()
+    else:
+        policy = ACTPolicy.from_pretrained(resume_dir / "policy").cuda().train()
+        print(f"Resuming model weights and LR schedule from step {start_step}; optimizer state starts fresh", flush=True)
     groups = [{"params": [p for n, p in policy.named_parameters() if "backbone" not in n and p.requires_grad], "lr": a.lr},
               {"params": [p for n, p in policy.named_parameters() if "backbone" in n and p.requires_grad], "lr": a.lr / 5}]
     opt = torch.optim.AdamW(groups, weight_decay=1e-4)
-    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: lr_lambda(s, total=a.steps, peak=a.lr, end=a.lr / 10))
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: lr_lambda(s + start_step, total=a.steps, peak=a.lr, end=a.lr / 10))
 
     json.dump({"bench": a.bench, "repo": B["repo"], "images": B["images"], "tasks": task_list, "fps": fps,
                "chunk": a.chunk, "n_action_steps": a.n_action_steps, "arm_delta": B["arm_delta"], "batch": a.batch,
-               "steps": a.steps, "lr": a.lr}, open(out / "meta.json", "w"), indent=1)
+               "start_step": start_step, "steps": a.steps, "lr": a.lr,
+               "resumed_from": str(resume_dir) if resume_dir else None},
+              open(out / "meta.json", "w"), indent=1)
 
     loader = torch.utils.data.DataLoader(ds, batch_size=a.batch, shuffle=True, num_workers=a.workers,
                                          pin_memory=True, drop_last=True, persistent_workers=True)
@@ -111,7 +131,7 @@ def main():
         policy.save_pretrained(out / "policy")
         json.dump({"step": step, "hours": (time.time() - t_start) / 3600}, open(out / "progress.json", "w"))
 
-    step, log, done = 0, open(out / "train_log.jsonl", "a"), False
+    step, log, done = start_step, open(out / "train_log.jsonl", "a"), False
     while not done:
         for batch in loader:
             b = {k: batch[k].cuda(non_blocking=True) for k in B["images"]}
