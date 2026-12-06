@@ -69,15 +69,17 @@ def plan(eps=EPS):
     return eps_list
 
 
-def run(a):
+def run(a, *, episodes=None, infer=None, upstream=False, observe_row=None, event_log=None):
     import cv2
     import imageio
-    from openpi_client import websocket_client_policy as wcp
 
-    from rlft_bench.data.regenerate import _scale_box
-    from rlft_bench.envs.ocbench_adapter import OCBenchAdapter
+    if upstream:
+        from upstream_ocbench import BlockAdapter as OCBenchAdapter, scale_box as _scale_box
+    else:
+        from rlft_bench.data.regenerate import _scale_box
+        from rlft_bench.envs.ocbench_adapter import OCBenchAdapter
 
-    eps = [e for e in plan() if e["episode"] % a.nshards == a.shard]
+    eps = [e for e in (plan() if episodes is None else episodes) if e["episode"] % a.nshards == a.shard]
     if a.limit:
         eps = eps[:: max(1, len(eps) // a.limit)][: a.limit]
     out = pathlib.Path(a.out)
@@ -91,17 +93,20 @@ def run(a):
         print("shard already evaluated", flush=True)
         return
     n = len(eps)
-    client = [wcp.WebsocketClientPolicy("127.0.0.1", a.port)]
+    if infer is None:
+        from openpi_client import websocket_client_policy as wcp
 
-    def infer(el):
-        for _ in range(3):
-            try:
-                return client[0].infer(el)
-            except Exception as ex:  # noqa: BLE001
-                print(f"infer failed ({ex!r}); reconnecting", flush=True)
-                time.sleep(2)
-                client[0] = wcp.WebsocketClientPolicy("127.0.0.1", a.port)
-        raise RuntimeError("policy server unreachable")
+        client = [wcp.WebsocketClientPolicy("127.0.0.1", a.port)]
+
+        def infer(el):
+            for _ in range(3):
+                try:
+                    return client[0].infer(el)
+                except Exception as ex:  # noqa: BLE001
+                    print(f"infer failed ({ex!r}); reconnecting", flush=True)
+                    time.sleep(2)
+                    client[0] = wcp.WebsocketClientPolicy("127.0.0.1", a.port)
+            raise RuntimeError("policy server unreachable")
 
     ad = OCBenchAdapter(TASK, num_envs=n, visual=True, seed=SEED0)
     env, cpu = ad.env, ad.env.cpu_env
@@ -137,7 +142,18 @@ def run(a):
     env.get_pixel_observation = get_pixel_observation
     seeds = np.array([e["seed"] for e in eps], np.uint32)
     ad.reset(seeds=seeds)
+    # The CPU MuJoCo model and its geometry names are compiled on reset.
+    pad_geom_ids = set()
+    for name in ("ur5e/robotiq/right_pad1", "ur5e/robotiq/right_pad2",
+                 "ur5e/robotiq/left_pad1", "ur5e/robotiq/left_pad2"):
+        try:
+            pad_geom_ids.add(cpu.model.geom(name).id)
+        except KeyError:
+            pass
     addrs = [int(x) for x in env._object_qpos_addrs]
+    initial_cube_z = ad._last_arrays["qpos"][:, [addr + 2 for addr in addrs]].copy()
+    lifted = np.zeros((n, len(addrs)), dtype=bool)
+    contact_active = np.zeros((n, len(addrs)), dtype=bool)
     top_idx = np.array([e["top"] for e in eps])
     # videos: first episode of every (group, pair) in this shard, plus --videos-all
     vid_on = np.zeros(n, bool)
@@ -164,6 +180,9 @@ def run(a):
     while live.any() and t < max_steps:
         obs = ad.observe(render=True)
         imgs, prop = obs["images"], obs["proprio"]
+        # Optional auxiliary camera is rendered outside the policy observation
+        # so checkpoint inputs and VLA behavior remain unchanged.
+        perception_side = ad.observe_perception_side(world_rgb) if observe_row is not None else None
         if a.log_states:
             qp, qm = ad._last_arrays["qpos"], ad.measured_q()
             for i in np.where(live)[0]:
@@ -171,6 +190,8 @@ def run(a):
                 states[i].append(np.concatenate(cubes + [qm[i, :7]]).astype(np.float32))
         for i in np.where(live)[0]:
             front, wrist = small(imgs[i, 0]), small(imgs[i, 2])
+            if observe_row is not None:
+                observe_row(ad, i, eps[i], t, front, perception_side[i])
             if vid_on[i]:
                 frames[i].append(np.concatenate([front, wrist], axis=1))
             if not plans[i]:
@@ -182,6 +203,46 @@ def run(a):
         target[~live] = q[~live, :7]
         for _ in range(HOLD):
             _, _, term, trunc, info = ad.step(target, absolute=True)
+            if event_log is not None:
+                arrays = ad._last_arrays
+                qpos = arrays["qpos"]
+                cube_xyz = np.stack([qpos[:, addr:addr + 3] for addr in addrs], axis=1)
+                ee_xyz = arrays["site_xpos"][:, env._pinch_site_id]
+                pad_force = np.linalg.norm(arrays["cfrc_ext"][:, env._right_pad_body_id], axis=1)
+                contact_now = np.zeros((n, len(addrs)), dtype=bool)
+                # MuJoCo's CPU forward pass exposes exact geom-pair contacts for each world.
+                for world_id in np.where(live)[0]:
+                    env.copy_world_to_cpu_env(int(world_id), arrays=arrays)
+                    data = cpu.data
+                    for ci in range(data.ncon):
+                        contact = data.contact[ci]
+                        g1, g2 = int(contact.geom1), int(contact.geom2)
+                        cube_idx = next((k for k, gids in enumerate(cpu._cube_geom_ids_list)
+                                         if g1 in gids or g2 in gids), None)
+                        if cube_idx is not None and ((g1 in pad_geom_ids) or (g2 in pad_geom_ids)):
+                            contact_now[world_id, cube_idx] = True
+                for world_id in np.where(live)[0]:
+                    for cube_idx in range(len(addrs)):
+                        is_lifted = cube_xyz[world_id, cube_idx, 2] >= initial_cube_z[world_id, cube_idx] + 0.02
+                        if contact_now[world_id, cube_idx] and not contact_active[world_id, cube_idx]:
+                            event_log.write(json.dumps({
+                                "episode": eps[world_id]["episode"], "control_step": int(length[world_id] + 1),
+                                "time_s": round((length[world_id] + 1) / 50.0, 3), "event": "gripper_cube_contact",
+                                "cube_index": cube_idx, "color": eps[world_id]["top_color"] if cube_idx == top_idx[world_id] else eps[world_id]["bottom_color"],
+                                "block_xyz_m": cube_xyz[world_id, cube_idx].round(5).tolist(),
+                                "ee_xyz_m": ee_xyz[world_id].round(5).tolist(), "pad_force_norm": float(pad_force[world_id]),
+                            }) + "\n")
+                        if is_lifted and not lifted[world_id, cube_idx]:
+                            event_log.write(json.dumps({
+                                "episode": eps[world_id]["episode"], "control_step": int(length[world_id] + 1),
+                                "time_s": round((length[world_id] + 1) / 50.0, 3), "event": "block_lifted_2cm",
+                                "cube_index": cube_idx, "color": eps[world_id]["top_color"] if cube_idx == top_idx[world_id] else eps[world_id]["bottom_color"],
+                                "block_xyz_m": cube_xyz[world_id, cube_idx].round(5).tolist(),
+                                "ee_xyz_m": ee_xyz[world_id].round(5).tolist(), "lift_m": round(float(cube_xyz[world_id, cube_idx, 2] - initial_cube_z[world_id, cube_idx]), 5),
+                            }) + "\n")
+                        lifted[world_id, cube_idx] |= is_lifted
+                    contact_active[world_id] = contact_now[world_id]
+                event_log.flush()
             succ = np.asarray(info.get("success", np.zeros(n, bool)), bool) & live
             if succ.any():
                 z = ad._last_arrays["qpos"][:, [a_ + 2 for a_ in addrs]]
