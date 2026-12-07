@@ -1,3 +1,58 @@
 2026-11-25T12:01:35-05:00 diverse: pilot 24591483 (p000); full regen 24593640 (array 0-6, p000-p013, L40S); export+norm 24593641 (afterok); train 24593642 (afterok, 1xH200 gh133 reservation ka3658-h200, tandon_advanced)
 2026-11-25T12:07:00-05:00 pilot OK (62.7% usable: 70% oracle success, 69/77 right cube on top). Requeued for 16 parts: regen 24595001 (array 0-7, p001-p015; p000 = pilot) -> export+norm 24595003 -> train 24595004 (1xH200 gh133). Cancelled 24593640/41/42.
 2026-11-25T13:26:05-05:00 HF upload 24604931 (afterok export 24595003): replaces dataset adityx23/ocb-stack-3k (public) with the diverse set, renamed to adityx23/ocb-stack-diverse-1k; old 3k files deleted after upload
+2026-11-26 train 24595004 COMPLETED 01:21-12:18 gh133 (10h57); ckpts 5000 10000 14999 (12500 pruned by keep_period)
+2026-11-26 eval smoke 24751215 (L40S gl018, ckpt 14999, 8 eps): rendering + order scoring verified (runs/diverse/eval_smoke_l40s/sheet.png)
+2026-11-26 eval sweep 24752696_[0-2] -> ckpts 5000/10000/14999, 816 eps each, runs/diverse/eval/SUMMARY.md
+2026-11-26 eval reruns 24763813 (5000) 24763814 (10000 fill) 24763815 (14999 fill), server mem 0.3; summary 'dv-evalsum' after all
+2026-11-26 duplicate rerun array 24767227 also ran (cancel was blocked); both rerun sets COMPLETED by 18:11. Every ckpt has all 816 episodes.
+2026-11-27 results.jsonl deduped to the first record per (policy, episode), 2448 rows; raw 4284 rows kept in results_all.jsonl. SUMMARY.md regenerated.
+  success (id / swap / never / ood): s5000 36.2/35.0/30.0/29.6  s10000 48.3/40.0/61.3/47.6  s14999 52.1/45.0/53.8/52.6
+2026-11-27 diagnostic eval dv-evaldiag (ckpt 14999, 816 eps, 4000-step limit, per-row cube/joint states) -> runs/diverse/eval_diag
+2026-11-27 RL foundation (rl/): test rl-found 24897251 (decode parity, SDE logp, grads, rollout) -> smoke of grpo/ppo/awbc/dsrl rl-smoke 24897467 (afterany)
+2026-11-27 17:35 bugs found in review: to_robot used raw state (actions 10-14 rad off in 24897251 [1]), DSRL zeroed padding noise, frozen params closed over in jit. Fixed; re-test submitted.
+2026-11-27 rl-all (4 GPUs: grpo ppo awbc dsrl, smoke then real, TAG v1) submitted; runs/rl/v1_<method>
+2026-11-27 18:45 rl-all gh133 copy 24907771 (TAG v1gh, 4xH200) started at once; A100 copy 24907397 cancelled
+2026-11-28 AWBC v2 (demo anchor, executed rows, std-adv weights, 200 steps/round lr 2e-6); step-0 demo-BC check submitted (rl-awbc-check, runs/rl/v2_awbc_democheck)
+2026-11-28 demo-BC check passed (56.3% -> 51.6%, demo loss flat 0.0034): training path OK. AWBC v2 run submitted (rl-awbc, runs/rl/v2_awbc, defaults: 20 rounds, demo-frac 0.5, 200 steps/round, lr 2e-6, beta 1)
+2026-11-28 GRPO v2 (KL 0.04 to start policy, lr 1e-6, 512 samples/iter, early stop, ppo timeout bootstrap): rl-grpo-learn (fixed start, 25 it, runs/rl/v2_grpo_fixedstart) + rl-grpo (150 it, runs/rl/v2_grpo)
+2026-11-28 rl-grpo-learn 25024813 aborted natively at startup on gh014 (no Python stack); resubmitted
+2026-11-28 15:35 fixed-start state has ~15% base success; no rise in 5 it at lr 1e-6 (clipfrac ~0). Bracketing lr 3e-6 and 1e-5 on the same fixed start (runs/rl/v2_grpo_fixedstart_lr*)
+2026-11-28 19:00 GRPO v2 25024816 cancelled per user (flat; fixed-start lr bracket showed no learning)
+2026-11-28 19:30 v2b: Flow-GRPO SDE (--sde flow --noise-level a), shared x0 within GRPO groups, PPO fixed-start; DSRL v2 (zero-init Gaussian actor = base, KL to N(0,I), critic warmup); rl/eval_full.py (816-ep plan in-process, also DSRL) + rl/export_ckpt.py.
+  smoke2 25044182 -> (afterok) full evals: base 25044385, grpo_v2 iter64 + export 25044402, awbc_v2 best(snapshot) 25044403 -> runs/rl/eval_full
+  fixed-start lr 3e-6 25 it: grpo flow0.5+shared 25044404, euler0.1+shared 25044405, flow0.5 25044406, ppo flow0.5 25044407; dsrl v2 fixed-start 25044408; dsrl v2 full 60 it 25044409
+2026-11-28 20:20 AWBC v2 25021905 cancelled per user at round 11 (avg ~45% since round 3 vs 55% base). AWBC v2b: --success-only, everything else as v2 -> runs/rl/v2b_awbc_success
+2026-11-29 full evals of DSRL v2 best + final submitted (runs/rl/eval_full)
+2026-11-29 PPO fixed-start long (60 it, flow 0.5, lr 3e-6) -> runs/rl/v2b_ppo_fs_flow05_long
+2026-11-29 debug: grpo_debug 25089146 (one fixed-start batch; uniform / per-episode / pos-only updates; held-out dlogp + success); GRPO fixed-start --per-episode 25089149 (runs/rl/v2c_grpo_fs_flow05_shared_perep); AWBC fixed-start success-only no-demo 25089150 (200 steps lr 2e-6) and 25089151 (500 steps lr 5e-6), with action-drift logging
+2026-11-29 DSRL v2 full eval: final 65.3% (best-in-loop 63.5%) vs base 50.2% (816 eps). Longer DSRL runs (150 it, eval every 10, ckpt every 25): v3_dsrl_b005_s0, v3_dsrl_b005_s1, v3_dsrl_b002_s0
+2026-11-29 19:15 scratch over quota (5.02/5.00 TB) crashed PPO-long, AWBC-strong-fs and all 3 v3 DSRL runs at startup. Deleted (user OK) 25 RL debug pkls, 82 GB: v1gh grpo/ppo final, v2_awbc snapshot+latest, v2b_awbc_success latest, all fixed-start run ckpts.
+2026-11-29 19:20 resubmitted v3 DSRL x3 (150 it) and AWBC v3 strong general (success-only, demo 0.25, 500 steps @5e-6, 20 rounds; runs/rl/v3_awbc_strong). Checkpoints now params-only unless --save-opt.
+2026-12-01 v3 DSRL b005 s0/s1 finished (150 it). b002_s0 + awbc_strong had aborted in MuJoCo renderer on gh010 at startup; resubmitted 25346602 / 25346603
+2026-12-01 full 816-ep evals: dsrl_v3_s0_it149, s0_it119(best), s1_it149, s1_it99(best) -> runs/rl/eval_full
+2026-12-01 v4 noise-space PG (rl/pg_noise.py: PPO/GRPO on DSRL's noise actor, pi0.5 frozen, KL to N(0,I) beta 0.05). Fixed-start learnability 30 it: v4_ngrpo_fs_lr1e-4, v4_ngrpo_fs_lr3e-5, v4_nppo_fs_lr1e-4
+2026-12-01 18:30 old pending jobs (25346602/03, 25346639-42, 25347296-98) superseded; scancel blocked for me -> user to cancel. New pairs (primary torch_pr_50_tandon_priority + backup gh133 ka3658-h200/tandon_advanced, same job name; rl/claim.sh runs only the first to start and scancels the pending twin): ngrpo-fs4 25359022/23, ngrpo-fs35 25359025/26, nppo-fs4 25359027/28, ev-s0i149 25359029/30, ev-s0i119 25359031/32, ev-s1i149 25359033/34, ev-s1i99 25359035/36, dsrl-b002 25359037/38, awbc-v3 25359039/40
+2026-12-01 HF upload of diverse ckpts 5000/10000/14999 (params+assets) + 6 DSRL actors -> private adityx23/pi05-ocb-stack-diverse (diverse/upload_ckpts.sbatch, cs CPU)
+2026-12-01 23:30 noise-space PG general runs on gh133: v4_ngrpo_lr3e-5_c05, v4_nppo_lr3e-5_c05 (100 it, lr 3e-5, clip 0.5). Fixed-start 30 it results: grpo1e-4 18->22%, grpo3e-5 24->28%, ppo1e-4 22->29% (vs DSRL 19->77%)
+2026-12-02 results: dsrl b002 collapsed at it~66 (mu_abs->2.1, 0% by it89); awbc v3 strong flat/down (58->~48%); noise grpo/ppo 100 it flat (~53-58%, mu_abs 0.03). Full eval of b002 it49 submitted (rl-ev-b002i49)
+2026-12-02 v4b: dense progress reward (color_env.progress; --shape) in pg_noise ppo/grpo + awbc; DSRL distillation (awbc --teacher-dsrl, teacher v3 s0 it119). gh133: smoke 25443909 -> (afterok) v4b_ngrpo_shape05, v4b_nppo_shape1, v4b_awbc_shape1, v4b_distill_dsrl
+2026-12-02 smoke 25443909 aborted natively (renderer) in ppo; dependents 25443910-13 DependencyNeverSatisfied (scancel blocked). Added crash retries (eval_full, train_rl for ngrpo/nppo/awbc, smoke). Resubmitted smoke 25444357 -> v4b x4 on gh133
+2026-12-02 15:15 gh133 EGL broken (EGLError; all rendering jobs crash there since ~13:50). L40S smoke 25445084 OK (distill round0: teacher 62.5%, student 68.8% on 16 eps). v4b x4 + b002 it49 eval resubmitted on l40s (regular account)
+2026-12-04 v4b done: ngrpo+shape flat (54->51-56%), nppo+shape ~53->57% (marginal), awbc+shape collapsed rounds 13-19 (->20%), distill in-loop 61->66-73%. Full evals of distill r14 (best) + r15 (final) on l40s
+2026-12-05 ACT + DP baselines (diverse/bc_train.py, LeRobot 0.1.0; prompt as RGB(top)++RGB(bottom) env state; arm deltas; ACT chunk 30 60k steps; DP horizon 16 n_obs 1 DDIM10 EMA 100k steps, bs 64). Smoke 25756873/74 OK. Full runs dv-bc-act, dv-bc-diffusion -> runs/diverse/bc/{act,diffusion}; eval: eval_diverse.sbatch BC_RUN=
+2026-12-05 ACT 60k eval: 6.1% success (9.4% stacked). Longer ACT 200k steps (dv-bc-act200k 25759587) + eval queued
+2026-12-06 open-loop OK (ACT/DP match dataset actions). In-process eval of act, act_200k(175k ckpt), diffusion -> runs/rl/eval_bc_full
+2026-12-06 in-process eval: act60k 5.2% (matches server, no eval bug), act175k 16.4% @128ep. ACT RL on act_200k: res 25810875 vgps 25810877 parl 25810878; evals 25810879 25810880 25810881
+2026-12-06 ACT RL done: res collapsed (train ~0%), vgps flat ~9->12% train, parl degraded (full eval of policy_best=iter4: 9.1%). res/vgps evals aborted on gh006 (EGL) -> resubmitted on l40s
+2026-12-06 goal = analysis (does RL help), not improvement. DP base 2.3% inproc. DP RL (same settings as ACT, l40s): res 25840488 vgps 25840492 parl 25840493; evals 25840494 25840495 25840496
+2026-12-06 test-time hindsight self-improvement (rl/tt_hsi.sbatch, queue_tt.sh): pi05/act/dp x 8 tasks (id green-blue,green-purple; swap red-purple,blue-red; never yellow-blue,red-green; ood pink-orange,cyan-orange), 9 rounds x 64 eps. Smokes 25844533-5; auto-queue of round2 + tt after smokes (waiter)
+2026-12-06T17:45:02-05:00 resubmitted tt_hsi smokes after PAIR comma fix (sbatch --export splits on commas; now top:bottom)
+2026-12-06T17:52:23-05:00 queued 24 tt_hsi runs (rl/queue_tt.sh)
+2026-12-06T22:23:28-05:00 queued round 2 with afterok on smokes 25841076:25841289 (rl/queue_bc_round2.sh, DEP=...)
+2026-12-07T02:09:23-05:00 queued round 2 (rl/queue_bc_round2.sh)
+2026-12-07T13:04:37-05:00 SETTLED on DSRL (base vs DSRL x pi05/ACT/DP + distilled pi05). Extensive eval: rl/queue_eval_ext.sh, fresh eval seeds 1-3 (--eval-seed; plan seeds 20000+1e6*k) -> runs/rl/eval_ext/seed<k>; pi05 DSRL = final ckpts s0/s1 it149 (unselected) + b002 it49 best
+2026-12-07T13:06:36-05:00 user asked: cancelled all 27 extensive-eval jobs (25915591-25915622, never started). rl/queue_eval_ext.sh + --eval-seed kept for later.
+2026-12-07T13:31:18-05:00 user asked: cancelled all 78 pending rl-* jobs (round 2 + tt_hsi). Focus: pi05 base vs DSRL writeup.
+2026-12-07T13:54:27-05:00 FINAL batch (rl/queue_final.sh): A pi05 fresh seeds 1,2 x5 25920498-25920521; B noise controls 25920522-24; C DSRL curve s0 it24-99 25920525-28; D dsrl_act train 25920529 -> eval 25920530, dp_dsrl eval 25920531
+2026-12-07T14:00:25-05:00 STATE policy pipeline (rl/queue_state.sh; state_policy.py/state_data.py/state_train.py/state.sbatch): obs=proprio19+prompted top/bottom cube qpos (oracle grounding), flow-matching chunk H10; data verified vs LeRobot export (exact). Chained: data->smoke->train->evals(s0,s1)+DSRL(matched settings)->evals
