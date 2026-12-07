@@ -48,7 +48,8 @@ OOD_COLORS = {"orange": [1.00, 0.50, 0.05], "cyan": [0.05, 0.80, 0.85], "pink": 
 EPS = {"id": 20, "swap": 20, "never": 20, "ood": 8}  # episodes per ordered pair
 
 
-def plan(eps=EPS):
+def plan(eps=EPS, eval_seed=0):
+    """eval_seed 0 = the original plan; k>0 = same episodes/pairs with fresh env seeds and top-cube draws."""
     rules, id_pairs = load_rules()
     known = list(rules["colors"])
     swap = [(b, t) for t, b in rules["fixed"]]
@@ -62,9 +63,9 @@ def plan(eps=EPS):
             for r in range(eps[group]):
                 eps_list.append(dict(group=group, top_color=top, bottom_color=bot, rep=r,
                                      prompt=rules["prompt"].format(top=top, bottom=bot)))
-    rng = np.random.default_rng(0)
+    rng = np.random.default_rng(eval_seed)
     for i, e in enumerate(eps_list):
-        e.update(episode=i, seed=SEED0 + i, top=int(rng.integers(2)))
+        e.update(episode=i, seed=SEED0 + 1_000_000 * eval_seed + i, top=int(rng.integers(2)))
         e["rgb"] = [rgb[e["top_color"]], rgb[e["bottom_color"]]][:: 1 if e["top"] == 0 else -1]
     return eps_list
 
