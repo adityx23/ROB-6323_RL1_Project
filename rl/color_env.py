@@ -30,6 +30,7 @@ PROJ = os.environ.get("PROJ", str(pathlib.Path(__file__).resolve().parents[1]))
 sys.path.insert(0, os.path.join(PROJ, "diverse"))
 from gen_colored import load_rules  # noqa: E402
 from eval_colored import OOD_COLORS  # noqa: E402
+from upstream_ocbench import BlockAdapter as OCBenchAdapter, scale_box as _scale_box  # noqa: E402
 
 TASK = "block-double-task2"
 HOLD = 5
@@ -40,9 +41,6 @@ class ColoredStackEnv:
     def __init__(self, num_envs: int, coverage: float = 1.3, max_steps: int = 2500, rows_per_step: int = 5,
                  seed: int = 0, hold: int = HOLD):
         import cv2
-
-        from rlft_bench.data.regenerate import _scale_box
-        from rlft_bench.envs.ocbench_adapter import OCBenchAdapter
 
         self._resize = lambda x: cv2.resize(x, (128, 128), interpolation=cv2.INTER_AREA)
         self.n, self.C, self.max_steps, self.hold = num_envs, rows_per_step, max_steps, hold
@@ -62,8 +60,16 @@ class ColoredStackEnv:
         cpu._cube_success_colors = cpu._cube_success_colors.copy()
         self.world_rgb = np.zeros((num_envs, 2, 3))
         env.get_pixel_observation = self._pixels
-        self.addrs = [int(x) for x in env._object_qpos_addrs]
+        # The upstream Warp adapter caches object qpos addresses only on reset,
+        # after it compiles the CPU MuJoCo model.
+        self.addrs = None
         self.rng = np.random.default_rng(seed)
+        self.event_logging = False
+        self.last_events = []
+        self.episode_id = np.arange(num_envs, dtype=np.int64)
+        self._reset_count = 0
+        self._lifted = np.zeros((num_envs, 2), dtype=bool)
+        self._contact_active = np.zeros((num_envs, 2), dtype=bool)
 
     # ------------------------------------------------------------------ rendering with per-world colors
     def _paint(self, colors):
@@ -94,6 +100,9 @@ class ColoredStackEnv:
 
     def reset(self, seeds=None, pairs=None, top_idx=None):
         n = self.n
+        if self._reset_count:
+            self.episode_id += n
+        self._reset_count += 1
         seeds = self.rng.integers(0, 2**31 - 1, size=n) if seeds is None else np.asarray(seeds)
         pairs = self.sample_pairs() if pairs is None else pairs
         self.top_idx = self.rng.integers(2, size=n) if top_idx is None else np.asarray(top_idx)
@@ -103,6 +112,10 @@ class ColoredStackEnv:
             cols = [self.rgb[t], self.rgb[b]]
             self.world_rgb[w] = cols if self.top_idx[w] == 0 else cols[::-1]
         self.ad.reset(seeds=self.seeds)
+        addrs = getattr(self._env, "_object_qpos_addrs", None)
+        if addrs is None:
+            raise RuntimeError("OCBench did not initialize object qpos addresses during reset")
+        self.addrs = [int(x) for x in addrs]
         self.live = np.ones(n, bool)
         self.success = np.zeros(n, bool)
         self.stacked = np.zeros(n, bool)
@@ -110,9 +123,27 @@ class ColoredStackEnv:
         self.t = 0
         self._env._get_arrays()  # refresh ad._last_arrays for the new episodes
         self.z0 = self._cubes()[0][:, 2].copy()
+        self._cube_z0 = np.stack([self.ad._last_arrays["qpos"][:, addr + 2] for addr in self.addrs], axis=1).copy()
+        self._lifted[:] = False
+        self._contact_active[:] = False
+        self.last_events = []
+        if self.event_logging:
+            self._prepare_event_geom_ids()
         self.phi = self.progress()
         self.max_phi = self.phi.copy()
         return self.observe()
+
+    def _prepare_event_geom_ids(self):
+        """Resolve exact gripper-pad contact ids after OCBench compiles/reset the CPU scene."""
+        cpu = self._cpu
+        names = ("ur5e/robotiq/right_pad1", "ur5e/robotiq/right_pad2",
+                 "ur5e/robotiq/left_pad1", "ur5e/robotiq/left_pad2")
+        self._pad_geom_ids = set()
+        for name in names:
+            try:
+                self._pad_geom_ids.add(int(cpu.model.geom(name).id))
+            except (KeyError, AttributeError):
+                continue
 
     def _cubes(self):
         """(top xyz, bottom xyz) per world, top = the cube the prompt names as the top one."""
@@ -136,6 +167,7 @@ class ColoredStackEnv:
     def step(self, chunk):
         """Execute the first C rows of each world's (H, 7) chunk. Returns obs, reward (N,), done (N,), info."""
         n = self.n
+        self.last_events = []
         reward = np.zeros(n, np.float32)
         was_live = self.live.copy()
         target = np.zeros((n, 7), np.float32)
@@ -145,6 +177,8 @@ class ColoredStackEnv:
             target[~self.live] = q[~self.live, :7]
             for _ in range(self.hold):
                 _, _, term, trunc, info = self.ad.step(target, absolute=True)
+                if self.event_logging:
+                    self._log_physics_events()
                 succ = np.asarray(info.get("success", np.zeros(n, bool)), bool) & self.live
                 if succ.any():
                     z = self.ad._last_arrays["qpos"][:, [a + 2 for a in self.addrs]]
@@ -153,6 +187,12 @@ class ColoredStackEnv:
                         ok = int(np.argmax(z[i])) == self.top_idx[i]
                         self.success[i] = ok
                         reward[i] = float(ok)
+                        self.last_events.append({
+                            "event": "stack_detected", "episode": int(self.episode_id[i]), "world": int(i),
+                            "control_step": int(self.length[i] + 1), "top_color": self.pairs[i][0],
+                            "bottom_color": self.pairs[i][1], "success": bool(ok),
+                            "cube_z_m": z[i].astype(float).round(5).tolist(),
+                        })
                 self.length += self.live
                 self.live &= ~(np.asarray(term, bool) | np.asarray(trunc, bool) | succ)
                 self.t += 1
@@ -168,3 +208,46 @@ class ColoredStackEnv:
         info = dict(success=self.success.copy(), stacked=self.stacked.copy(), length=self.length.copy(),
                     was_live=was_live, phi=self.phi.copy(), max_phi=self.max_phi.copy())
         return (self.observe() if self.live.any() else None), reward, done, info
+
+    def _log_physics_events(self):
+        """Record rising-edge pad contacts and first 2 cm cube lifts each control step."""
+        arrays = self.ad._last_arrays
+        qp = arrays["qpos"]
+        xyz = np.stack([qp[:, addr:addr + 3] for addr in self.addrs], axis=1)
+        ee_xyz = arrays["site_xpos"][:, self._env._pinch_site_id]
+        pad_force = np.linalg.norm(arrays["cfrc_ext"][:, self._env._right_pad_body_id], axis=1)
+        for world in np.where(self.live)[0]:
+            self._env.copy_world_to_cpu_env(int(world), arrays=arrays)
+            data = self._cpu.data
+            contact_now = np.zeros(2, dtype=bool)
+            for ci in range(data.ncon):
+                contact = data.contact[ci]
+                g1, g2 = int(contact.geom1), int(contact.geom2)
+                if g1 not in self._pad_geom_ids and g2 not in self._pad_geom_ids:
+                    continue
+                for cube, geom_ids in enumerate(self._cpu._cube_geom_ids_list):
+                    if g1 in geom_ids or g2 in geom_ids:
+                        contact_now[cube] = True
+            for cube in range(2):
+                color = self.pairs[world][0] if cube == self.top_idx[world] else self.pairs[world][1]
+                if contact_now[cube] and not self._contact_active[world, cube]:
+                    self.last_events.append({
+                        "event": "gripper_cube_contact", "episode": int(self.episode_id[world]),
+                        "world": int(world), "control_step": int(self.length[world] + 1),
+                        "cube_index": cube, "color": color,
+                        "block_xyz_m": xyz[world, cube].astype(float).round(5).tolist(),
+                        "ee_xyz_m": ee_xyz[world].astype(float).round(5).tolist(),
+                        "pad_force_norm": float(pad_force[world]),
+                    })
+                lifted = xyz[world, cube, 2] >= self._cube_z0[world, cube] + 0.02
+                if lifted and not self._lifted[world, cube]:
+                    self.last_events.append({
+                        "event": "block_lifted_2cm", "episode": int(self.episode_id[world]),
+                        "world": int(world), "control_step": int(self.length[world] + 1),
+                        "cube_index": cube, "color": color,
+                        "block_xyz_m": xyz[world, cube].astype(float).round(5).tolist(),
+                        "ee_xyz_m": ee_xyz[world].astype(float).round(5).tolist(),
+                        "lift_m": round(float(xyz[world, cube, 2] - self._cube_z0[world, cube]), 5),
+                    })
+                self._lifted[world, cube] |= lifted
+            self._contact_active[world] = contact_now
