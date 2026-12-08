@@ -1,0 +1,62 @@
+{
+  "seen": {
+    "base": {
+      "episodes": 60,
+      "success_pct": 61.67,
+      "lifted_pct": 73.33,
+      "wrong_order_pct": 0.0
+    },
+    "dsrl": {
+      "episodes": 60,
+      "success_pct": 80.0,
+      "lifted_pct": 83.33,
+      "wrong_order_pct": 0.0
+    }
+  },
+  "swap": {
+    "base": {
+      "episodes": 20,
+      "success_pct": 60.0,
+      "lifted_pct": 90.0,
+      "wrong_order_pct": 0.0
+    },
+    "dsrl": {
+      "episodes": 20,
+      "success_pct": 70.0,
+      "lifted_pct": 90.0,
+      "wrong_order_pct": 0.0
+    }
+  },
+  "never": {
+    "base": {
+      "episodes": 20,
+      "success_pct": 45.0,
+      "lifted_pct": 70.0,
+      "wrong_order_pct": 0.0
+    },
+    "dsrl": {
+      "episodes": 20,
+      "success_pct": 65.0,
+      "lifted_pct": 90.0,
+      "wrong_order_pct": 0.0
+    }
+  },
+  "all": {
+    "base": {
+      "episodes": 100,
+      "success_pct": 58.0,
+      "lifted_pct": 76.0,
+      "wrong_order_pct": 0.0
+    },
+    "dsrl": {
+      "episodes": 100,
+      "success_pct": 75.0,
+      "lifted_pct": 86.0,
+      "wrong_order_pct": 0.0
+    }
+  },
+  "paired": {
+    "recovered": 24,
+    "lost": 7
+  }
+}
