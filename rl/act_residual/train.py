@@ -66,6 +66,9 @@ def parse_args():
     p.add_argument("--bootstrap-timeouts", action="store_true",
                    help="treat the 2500-step timeout as truncation (bootstrap V, keep phi') instead of terminal")
     p.add_argument("--no-resume", dest="resume", action="store_false", help="ignore an existing OUT/latest.pt")
+    p.add_argument("--gripper-close", type=float,
+                   help="latch the gripper fully closed once the (ACT + residual) target reaches this (evaluate.py)")
+    p.add_argument("--gripper-open", type=float, help="target below which the latch releases (default close / 2)")
     return p.parse_args()
 
 
@@ -150,6 +153,13 @@ def main():
                                max_steps=a.max_episode_steps, rows_per_step=a.rows_per_step,
                                hold=a.hold, seed=a.eval_seed)
     eval_env.event_logging = False
+    if a.gripper_close is not None:
+        from evaluate import GripperLatch
+
+        grip_open = a.gripper_open if a.gripper_open is not None else a.gripper_close / 2
+        env.gripper_filter = GripperLatch(a.gripper_close, grip_open)
+        eval_env.gripper_filter = GripperLatch(a.gripper_close, grip_open)
+        print(f"gripper latch: close >= {a.gripper_close}, open < {grip_open}", flush=True)
     eval_rng = np.random.default_rng(a.eval_seed)
     pair_order = eval_rng.permutation(len(eval_env.train_pairs))
     eval_pairs = [eval_env.train_pairs[i] for i in pair_order[:a.eval_episodes]]
