@@ -1,4 +1,4 @@
-# RL results on NYU Burst, Dec 8–11 2026
+# RL results on NYU Burst
 
 Two RL fine-tuning methods, each compared with the policy it starts from, evaluated on the colored cube-stacking
 plan of `diverse/eval_colored.py`. The code is the commit before this one on branch `RL_burst_results_MC`.
