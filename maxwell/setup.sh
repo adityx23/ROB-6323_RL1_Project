@@ -11,9 +11,7 @@ set -euo pipefail
 DATA_REPO=${DATA_REPO:-adityx23/ocb-stack-3k}
 cd "$RLFT_ROOT"
 echo "start=$(date -Is) host=$(hostname) RLFT_ROOT=$RLFT_ROOT"
-test "$(git rev-parse HEAD)" = "$RLFT_COMMIT" || { echo "rlft-bench is not at $RLFT_COMMIT" >&2; exit 1; }
-test "$(git -C "$LAIR_OPENPI" rev-parse HEAD)" = "$LAIR_COMMIT" || { echo "lair-openpi is not at $LAIR_COMMIT" >&2; exit 1; }
-test "$(cd "$LAIR_OPENPI" && pwd)" = "$(cd ../lair-openpi && pwd)" || { echo "lair-openpi must be ../lair-openpi" >&2; exit 1; }
+bash "$PROJ/torch-setup/prepare_deps.sh"   # openpi/ocbench commits + openpi compat patch
 
 export XDG_CACHE_HOME=$RLFT_ROOT/cache UV_CACHE_DIR=$RLFT_ROOT/cache/uv
 export UV_PYTHON_INSTALL_DIR=$RLFT_ROOT/environments/python UV_PROJECT_ENVIRONMENT=$RLFT_ROOT/.venv
@@ -31,7 +29,7 @@ if [ ! -e .venv ]; then
   uv sync --frozen --python 3.11
   test "$(sha256sum uv.lock)" = "$lock_before"
 fi
-bash "$PROJ/torch-setup/check_env.sh"   # must print IDENTICAL and the expected commits
+bash "$PROJ/torch-setup/check_env.sh"   # first run records the venv reference; later runs must print IDENTICAL
 
 # 2. training data (LeRobot local/ocb_stack_3k) + the ladder's norm stats
 source "$PROJ/overnight/env.sh"

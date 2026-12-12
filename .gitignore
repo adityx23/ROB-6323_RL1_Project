@@ -8,3 +8,9 @@ runs/
 hf_stage/
 *token*
 .env
+.venv/
+cache/
+environments/
+tmp/
+*.egg-info/
+!external/rlft-bench/rlft_bench/data/

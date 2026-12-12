@@ -21,9 +21,7 @@ test "${SLURMD_NODENAME:-}" = "$(hostname -s)" || {
   echo 'Hostname does not match the allocated SLURM node; stop for inspection' >&2; exit 1;
 }
 test "$PWD" = $RLFT_ROOT
-test "$(git rev-parse HEAD)" = "$RLFT_COMMIT"
-test "$(git -C "$LAIR_OPENPI" rev-parse HEAD)" = "$LAIR_COMMIT"
-test "$(cd "$LAIR_OPENPI" && pwd)" = "$(cd ../lair-openpi && pwd)"
+bash "$PROJ/torch-setup/prepare_deps.sh"   # openpi/ocbench commits + openpi compat patch
 test ! -e .venv || { echo 'Existing .venv: inspect before installing' >&2; exit 1; }
 
 export RLFT_ROOT=$RLFT_ROOT
@@ -54,11 +52,12 @@ python -m pip --isolated install --index-url https://pypi.org/simple \
   --cache-dir "$PIP_CACHE_DIR" --target "$bootstrap" 'uv==0.9.5'
 export PATH=$bootstrap/bin:$PATH
 uv --version
-git rev-parse HEAD
+git -C "$PROJ" rev-parse HEAD
 git -C "$LAIR_OPENPI" rev-parse HEAD
-sha256sum uv.lock pyproject.toml ../lair-openpi/pyproject.toml
+git -C "$OCBENCH" rev-parse HEAD
+sha256sum uv.lock pyproject.toml ../lair-openpi/pyproject.toml ../ocbench/pyproject.toml
 lock_before=$(sha256sum uv.lock)
-printf '%s\n' 'command=GIT_LFS_SKIP_SMUDGE=1 uv sync --frozen --python 3.11' 'inputs=uv.lock; sibling lair-openpi; no dataset or model weights' 'seed=not applicable (installation/import checks)'
+printf '%s\n' 'command=GIT_LFS_SKIP_SMUDGE=1 uv sync --frozen --python 3.11' 'inputs=uv.lock; sibling lair-openpi + ocbench; no dataset or model weights' 'seed=not applicable (installation/import checks)'
 uv sync --frozen --python 3.11
 test "$(sha256sum uv.lock)" = "$lock_before"
 uv run --frozen --no-sync python - <<'PY'
@@ -69,9 +68,13 @@ import mujoco
 import mujoco_warp
 import ocbench
 import openpi
+import rlft_bench.envs.ocbench_adapter, rlft_bench.data.ocb_import, openpi.training.norm_stats
+import openpi.models.pi0_config as c
+assert 'rtc_train_enabled' in c.Pi0Config.__dataclass_fields__, 'openpi compat patch missing'
 for package in ('jax', 'torch', 'mujoco', 'mujoco-warp', 'ocbench', 'openpi'):
     print(f'{package}={version(package)}')
 print('CPU devices:', jax.devices())
-print('PASS: CPU import check; GPU simulation and rendering remain untested')
+print('PASS: CPU import check (incl. rlft_bench + openpi patch); GPU simulation and rendering remain untested')
 PY
+bash "$PROJ/torch-setup/check_env.sh" || true   # first run records the venv reference
 printf 'end=%s\n' "$(date --iso-8601=seconds)"
