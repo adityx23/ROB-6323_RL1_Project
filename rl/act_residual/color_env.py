@@ -38,6 +38,15 @@ from upstream_ocbench import BlockAdapter as OCBenchAdapter, scale_box as _scale
 TASK = "block-double-task2"
 HOLD = 5
 LIFT_FULL, NEAR_FAR = 0.05, 0.15  # m: progress() saturates the lift at 5 cm; "over" fades in from 15 cm xy
+# Per-episode grip diagnostics (env.diag, maxima over the live control steps; gripper 0 = open, 1 = closed):
+#   grip_cmd_max          largest gripper target sent (after any gripper_filter)
+#   grip_cmd_contact_max  largest gripper target sent while the right pad pushes on something (> CONTACT_N)
+#   grip_meas_max         largest measured closure (right_driver_joint / 0.8, the proprio scale)
+#   pad_force_max         largest right-pad external force norm, N
+#   lift_max              largest rise of either cube above its start height, m
+#   contact_steps         control steps with right-pad force > CONTACT_N
+DIAG_KEYS = ("grip_cmd_max", "grip_cmd_contact_max", "grip_meas_max", "pad_force_max", "lift_max", "contact_steps")
+CONTACT_N = 1.0
 
 
 class ColoredStackEnv:
@@ -73,6 +82,10 @@ class ColoredStackEnv:
         self._reset_count = 0
         self._lifted = np.zeros((num_envs, 2), dtype=bool)
         self._contact_active = np.zeros((num_envs, 2), dtype=bool)
+        # Inference-time gripper control (rl/act_residual/evaluate.py --gripper-close): called once per chunk row as
+        # filter(commanded (N,), measured (N,)) -> gripper targets (N,); may keep per-world state (reset(n)).
+        self.gripper_filter = None
+        self.diag = None  # per-episode grip diagnostics, see _update_diag
 
     # ------------------------------------------------------------------ rendering with per-world colors
     def _paint(self, colors):
@@ -129,6 +142,10 @@ class ColoredStackEnv:
         self._cube_z0 = np.stack([self.ad._last_arrays["qpos"][:, addr + 2] for addr in self.addrs], axis=1).copy()
         self._lifted[:] = False
         self._contact_active[:] = False
+        self.diag = {k: np.zeros(n, np.float32) for k in DIAG_KEYS}
+        self._cmd = np.zeros(n, np.float32)
+        if self.gripper_filter is not None and hasattr(self.gripper_filter, "reset"):
+            self.gripper_filter.reset(n)
         self.last_events = []
         if self.event_logging:
             self._prepare_event_geom_ids()
@@ -178,8 +195,12 @@ class ColoredStackEnv:
             target[:] = chunk[:, r]
             q = self.ad.measured_q()
             target[~self.live] = q[~self.live, :7]
+            if self.gripper_filter is not None:
+                target[:, 6] = np.where(self.live, self.gripper_filter(target[:, 6].copy(), q[:, 6]), target[:, 6])
+            self._cmd[:] = target[:, 6]
             for _ in range(self.hold):
                 _, _, term, trunc, info = self.ad.step(target, absolute=True)
+                self._update_diag()
                 if self.event_logging:
                     self._log_physics_events()
                 succ = np.asarray(info.get("success", np.zeros(n, bool)), bool) & self.live
@@ -211,6 +232,20 @@ class ColoredStackEnv:
         info = dict(success=self.success.copy(), stacked=self.stacked.copy(), length=self.length.copy(),
                     was_live=was_live, phi=self.phi.copy(), max_phi=self.max_phi.copy())
         return (self.observe() if self.live.any() else None), reward, done, info
+
+    def _update_diag(self):
+        """Fold the control step just taken into env.diag (vectorized over worlds; live worlds only)."""
+        arrays, live, d = self.ad._last_arrays, self.live, self.diag
+        qp = arrays["qpos"]
+        pad = np.linalg.norm(arrays["cfrc_ext"][:, self._env._right_pad_body_id], axis=1)
+        meas = qp[:, self._env._gripper_opening_joint_id] / 0.8
+        lift = np.max(np.stack([qp[:, a + 2] for a in self.addrs], axis=1) - self._cube_z0, axis=1)
+        touching = live & (pad > CONTACT_N)
+        for key, value, mask in (("grip_cmd_max", self._cmd, live), ("grip_cmd_contact_max", self._cmd, touching),
+                                 ("grip_meas_max", meas, live), ("pad_force_max", pad, live),
+                                 ("lift_max", lift, live)):
+            d[key] = np.where(mask, np.maximum(d[key], value), d[key])
+        d["contact_steps"] += touching
 
     def _log_physics_events(self):
         """Record rising-edge pad contacts and first 2 cm cube lifts each control step."""

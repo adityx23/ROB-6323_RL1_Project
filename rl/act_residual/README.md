@@ -74,6 +74,32 @@ significant.
 
 Compare runs on success (step 5), not on reward: each reward option changes the reward scale.
 
+## Inference-time options (`evaluate.py run`, no retraining)
+
+ACT-120k alone stacks 5% of the `id` episodes. In the training logs, the pads reach the cube with almost no force.
+The likely cause: this env executes the gripper target as at most 0.12 per control step past the measured closure
+(0 = open, 1 = closed). A target near the closure the fingers stalled at, which an L1-trained ACT tends to predict,
+therefore squeezes with almost no force. These options change only how the frozen checkpoint is executed:
+
+| Flag | Effect |
+|---|---|
+| `--replan R` | execute R chunk rows per ACT call (default 5; the chunk has 10) |
+| `--ensemble [--ensemble-m m]` | temporal ensembling (ACT paper): call ACT every row, execute the exp(−m·i)-weighted mean of every stored chunk's prediction for that row, i = 0 oldest; m = 0.01; implies `--replan 1` |
+| `--gripper-close T [--gripper-open U]` | latch the gripper fully closed (1.0) once ACT's target reaches T, release when it drops below U (default T/2) |
+
+Every result row now also records per-episode grip diagnostics (`color_env.DIAG_KEYS`): the largest gripper target
+sent, the largest target sent while the pad pushes on something, measured closure, pad force, cube lift and contact
+steps. `evaluate.py grip OUT names...` tables them with success, stacked and lifted ≥ 2 cm.
+
+```bash
+bash rl/act_residual/inference_sweep.sh           # 9 variants x 2 shards (diag, replan 1/2/10, ensemble, gripper latch 0.3/0.5/0.7, ensemble + latch)
+bash rl/act_residual/inference_sweep.sh report    # grip table + paired McNemar of each variant vs act120k
+```
+
+`act120k_diag` uses the same settings as `act120k`, so its success should match closely: same seeds, and
+deterministic ACT inference. Simulation on the GPU can still flip a few episodes, because the shards group the
+episodes differently. A large gap would mean the new code changed behavior.
+
 ## Notes
 
 * This env executes targets through OCBench's own per-step joint-delta limit (the upstream adapter, as on

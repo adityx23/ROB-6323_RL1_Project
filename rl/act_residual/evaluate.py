@@ -9,6 +9,19 @@ policies. Episodes already in results.jsonl for the same policy name are skipped
     python evaluate.py run --checkpoint ACT_DIR --out OUT --name act120k [--shard k --nshards K]
     python evaluate.py run --checkpoint ACT_DIR --out OUT --name res_base --residual RUN/residual_final.pt
     python evaluate.py compare OUT act120k res_base      # paired: same episodes, exact McNemar test
+    python evaluate.py grip OUT act120k act120k_snap05   # success, lift and grip diagnostics per policy
+
+Inference-time options (no retraining; each also works with --residual):
+  --replan R            execute R chunk rows per ACT call (default 5)
+  --ensemble            ACT temporal ensembling (Zhao et al. 2023): call ACT every row and execute the weighted mean
+                        of every stored chunk's prediction for that row, weight exp(-m * i), i = 0 for the oldest
+                        chunk (--ensemble-m, default 0.01); implies --replan 1
+  --gripper-close T     once ACT's gripper target reaches T, command fully closed (1.0) and keep it closed until
+  --gripper-open U      ACT's target falls below U (default U = T / 2). The simulator moves the gripper at most
+                        0.12 per control step past its measured closure, so a target near the measured closure
+                        squeezes with almost no force; a 1.0 target squeezes as the scripted demos do.
+Every row also records env.diag (rl/act_residual/color_env.py DIAG_KEYS): largest gripper command, command in
+contact, measured closure, pad force, cube lift and contact steps of the episode.
 """
 
 from __future__ import annotations
@@ -43,8 +56,41 @@ def load_residual(path, device):
     return model.eval(), int(bundle.get("update", -1))
 
 
-def run_batch(env, base, model, eps):
-    """Run one batch of episodes to the end; returns (success, stacked, length) arrays for the batch."""
+class GripperLatch:
+    """Per-world gripper override with hysteresis: closed (1.0) from ACT target >= close until target < open_."""
+
+    def __init__(self, close: float, open_: float):
+        if not 0.0 <= open_ <= close <= 1.0:
+            raise ValueError(f"need 0 <= --gripper-open ({open_}) <= --gripper-close ({close}) <= 1")
+        self.close, self.open_ = close, open_
+        self.closed = np.zeros(0, bool)
+
+    def reset(self, n):
+        self.closed = np.zeros(n, bool)
+
+    def __call__(self, commanded, _measured):
+        self.closed = np.where(commanded >= self.close, True, np.where(commanded < self.open_, False, self.closed))
+        return np.where(self.closed, 1.0, commanded).astype(np.float32)
+
+
+class TemporalEnsemble:
+    """ACT temporal ensembling over a batch of worlds: add(chunks) each row, returns the (N, 1, 7) row to execute."""
+
+    def __init__(self, n: int, horizon: int, m: float):
+        self.n, self.h, self.m = n, horizon, m
+        self.chunks = []  # oldest first, each (N, H, 7); entry j (from the end) predicts the current row at index j
+
+    def add(self, chunks: np.ndarray) -> np.ndarray:
+        self.chunks = (self.chunks + [chunks])[-self.h:]
+        k = len(self.chunks)
+        # chunk i (0 = oldest) was predicted k - 1 - i rows ago, so its row k - 1 - i is the current row
+        preds = np.stack([c[:, k - 1 - i] for i, c in enumerate(self.chunks)])  # (k, N, 7)
+        w = np.exp(-self.m * np.arange(k))[:, None, None]
+        return ((preds * w).sum(0) / w.sum())[:, None, :].astype(np.float32)
+
+
+def run_batch(env, base, model, eps, ensemble_m=None):
+    """Run one batch of episodes to the end; returns the env's final info dict (success, stacked, length, ...)."""
     import torch
 
     from act_residual_ppo import apply_residual, make_actor_observation
@@ -54,6 +100,7 @@ def run_batch(env, base, model, eps):
     obs = env.reset(seeds=np.array([e["seed"] for e in padded], np.uint32),
                     pairs=[(e["top_color"], e["bottom_color"]) for e in padded],
                     top_idx=np.array([e["top"] for e in padded]))
+    ens = TemporalEnsemble(n, base.action_horizon, ensemble_m) if ensemble_m is not None else None
     info = None
     with torch.inference_mode():
         while obs is not None:
@@ -63,8 +110,9 @@ def run_batch(env, base, model, eps):
                 residual, _raw, _logp, _value = model.act(
                     make_actor_observation(features, states, chunks[:, 0, :7]), deterministic=True)
                 chunks = apply_residual(chunks, residual, rows=env.C)
-            obs, _reward, _done, info = env.step(chunks.cpu().numpy())
-    return info["success"], info["stacked"], info["length"]
+            chunks = chunks.cpu().numpy()
+            obs, _reward, _done, info = env.step(ens.add(chunks) if ens is not None else chunks)
+    return info
 
 
 def cmd_run(a):
@@ -94,21 +142,32 @@ def cmd_run(a):
     model, upd = (None, None) if not a.residual else load_residual(a.residual, device)
     if model is not None:
         print(f"residual {a.residual} (update {upd})", flush=True)
+    from color_env import DIAG_KEYS
+
+    replan = 1 if a.ensemble else a.replan
+    grip_open = a.gripper_open if a.gripper_open is not None else (a.gripper_close / 2 if a.gripper_close else None)
     env = ColoredStackEnv(num_envs=min(a.num_envs, len(eps)), coverage=1.3, max_steps=a.max_steps,
-                          rows_per_step=a.replan, seed=0)
+                          rows_per_step=replan, seed=0)
+    if a.gripper_close is not None:
+        env.gripper_filter = GripperLatch(a.gripper_close, grip_open)
+    print(f"inference: replan={replan} ensemble={a.ensemble_m if a.ensemble else None} "
+          f"gripper_close={a.gripper_close} gripper_open={grip_open}", flush=True)
     t0 = time.time()
     for i in range(0, len(eps), env.n):
         batch = eps[i:i + env.n]
-        success, stacked, length = run_batch(env, base, model, batch)
+        info = run_batch(env, base, model, batch, a.ensemble_m if a.ensemble else None)
+        success, stacked, length = info["success"], info["stacked"], info["length"]
         with open(out / "results.jsonl", "a") as f:
             for w, e in enumerate(batch):
                 f.write(json.dumps(dict(
                     policy=a.name, **{x: e[x] for x in ("episode", "group", "top_color", "bottom_color", "prompt",
                                                         "seed", "top")},
                     stacked=bool(stacked[w]), order_ok=bool(success[w]), success=bool(success[w]),
-                    steps=int(length[w]), coverage=1.3, replan_rows=a.replan, max_steps=a.max_steps,
+                    steps=int(length[w]), coverage=1.3, replan_rows=replan, max_steps=a.max_steps,
                     base_checkpoint=str(a.checkpoint), residual=str(a.residual) if a.residual else None,
-                    residual_update=upd)) + "\n")
+                    residual_update=upd, ensemble_m=a.ensemble_m if a.ensemble else None,
+                    gripper_close=a.gripper_close, gripper_open=grip_open,
+                    **{k: round(float(env.diag[k][w]), 4) for k in DIAG_KEYS})) + "\n")
         print(f"{a.name}: {i + len(batch)}/{len(eps)} episodes, batch success {np.mean(success[:len(batch)]):.3f} "
               f"({time.time() - t0:.0f}s)", flush=True)
 
@@ -130,6 +189,23 @@ def cmd_compare(a):
     print(f"  exact McNemar two-sided p = {p:.3g}" + ("  (significant at 0.05)" if p < 0.05 else ""))
 
 
+def cmd_grip(a):
+    """Per policy: success, stacked, cube lifted >= 2 cm, and grip diagnostics (rows from runs with env.diag)."""
+    rows = [json.loads(line) for line in open(pathlib.Path(a.out) / "results.jsonl")]
+    cols = ("grip_cmd_max", "grip_cmd_contact_max", "grip_meas_max", "pad_force_max", "contact_steps")
+    print(f"| policy | episodes | success | stacked | lifted 2 cm | " + " | ".join(f"mean {c}" for c in cols) + " |")
+    print("|---" * (5 + len(cols)) + "|")
+    for name in a.names:
+        rs = [r for r in rows if r["policy"] == name]
+        if not rs:
+            print(f"| {name} | 0 | | | | " + " | " * len(cols))
+            continue
+        mean = lambda k: np.mean([r[k] for r in rs]) if all(k in r for r in rs) else float("nan")
+        lifted = np.mean([r["lift_max"] >= 0.02 for r in rs]) if all("lift_max" in r for r in rs) else float("nan")
+        print(f"| {name} | {len(rs)} | {mean('success'):.1%} | {mean('stacked'):.1%} | {lifted:.1%} | "
+              + " | ".join(f"{mean(c):.3g}" for c in cols) + " |")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sp = ap.add_subparsers(dest="cmd", required=True)
@@ -144,12 +220,19 @@ def main():
     r.add_argument("--max-steps", type=int, default=2500)
     r.add_argument("--replan", type=int, default=5, help="chunk rows executed per decision")
     r.add_argument("--limit", type=int, default=0, help="smoke test: only this many episodes of the shard")
+    r.add_argument("--ensemble", action="store_true", help="ACT temporal ensembling (implies --replan 1)")
+    r.add_argument("--ensemble-m", type=float, default=0.01, help="ensembling weight exp(-m * i), i = 0 oldest")
+    r.add_argument("--gripper-close", type=float, help="ACT gripper target that latches the gripper fully closed")
+    r.add_argument("--gripper-open", type=float, help="ACT gripper target that releases the latch (default close/2)")
     c = sp.add_parser("compare")
     c.add_argument("out")
     c.add_argument("a", help="policy name, e.g. the ACT-only baseline")
     c.add_argument("b", help="policy name, e.g. a residual")
+    g = sp.add_parser("grip")
+    g.add_argument("out")
+    g.add_argument("names", nargs="+", help="policy names in OUT/results.jsonl")
     a = ap.parse_args()
-    cmd_run(a) if a.cmd == "run" else cmd_compare(a)
+    {"run": cmd_run, "compare": cmd_compare, "grip": cmd_grip}[a.cmd](a)
 
 
 if __name__ == "__main__":
