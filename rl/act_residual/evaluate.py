@@ -20,6 +20,12 @@ Inference-time options (no retraining; each also works with --residual):
   --gripper-open U      ACT's target falls below U (default U = T / 2). The simulator moves the gripper at most
                         0.12 per control step past its measured closure, so a target near the measured closure
                         squeezes with almost no force; a 1.0 target squeezes as the scripted demos do.
+  --regrasp             after the fingers close on nothing, force the gripper open for --regrasp-rows chunk rows so
+                        ACT can approach again (at most --regrasp-max times per episode; rl/act_residual/grasp_help.py)
+  --assist              DIAGNOSTIC, uses the true cube poses: when ACT starts to close near a cube on the table, move
+                        the gripper onto that cube with OCBench's IK and close it, then hand the arm back to ACT
+                        (--assist-cube nearest: the cube ACT went for; top: the prompted top cube). Its success
+                        rate is the ceiling for "if every grasp landed".
 Every row also records env.diag (rl/act_residual/color_env.py DIAG_KEYS): largest gripper command, command in
 contact, measured closure, pad force, cube lift and contact steps of the episode.
 """
@@ -150,8 +156,19 @@ def cmd_run(a):
                           rows_per_step=replan, seed=0)
     if a.gripper_close is not None:
         env.gripper_filter = GripperLatch(a.gripper_close, grip_open)
+    from grasp_help import AssistedGrasp, Regrasp
+
+    if a.regrasp:
+        env.row_filters.append(Regrasp(closed=a.regrasp_closed, rows=a.regrasp_rows, max_tries=a.regrasp_max))
+    if a.assist:
+        env.row_filters.append(AssistedGrasp(cube=a.assist_cube, trigger=a.assist_trigger, radius=a.assist_radius,
+                                             max_assists=a.assist_max))
+    grasp_cfg = dict(regrasp=dict(closed=a.regrasp_closed, rows=a.regrasp_rows, max=a.regrasp_max) if a.regrasp
+                     else None,
+                     assist=dict(cube=a.assist_cube, trigger=a.assist_trigger, radius=a.assist_radius,
+                                 max=a.assist_max) if a.assist else None)
     print(f"inference: replan={replan} ensemble={a.ensemble_m if a.ensemble else None} "
-          f"gripper_close={a.gripper_close} gripper_open={grip_open}", flush=True)
+          f"gripper_close={a.gripper_close} gripper_open={grip_open} {grasp_cfg}", flush=True)
     t0 = time.time()
     for i in range(0, len(eps), env.n):
         batch = eps[i:i + env.n]
@@ -166,7 +183,8 @@ def cmd_run(a):
                     steps=int(length[w]), coverage=1.3, replan_rows=replan, max_steps=a.max_steps,
                     base_checkpoint=str(a.checkpoint), residual=str(a.residual) if a.residual else None,
                     residual_update=upd, ensemble_m=a.ensemble_m if a.ensemble else None,
-                    gripper_close=a.gripper_close, gripper_open=grip_open,
+                    gripper_close=a.gripper_close, gripper_open=grip_open, **grasp_cfg,
+                    **{k: int(v[w]) for f in env.row_filters for k, v in f.stats.items()},
                     **{k: round(float(env.diag[k][w]), 4) for k in DIAG_KEYS})) + "\n")
         print(f"{a.name}: {i + len(batch)}/{len(eps)} episodes, batch success {np.mean(success[:len(batch)]):.3f} "
               f"({time.time() - t0:.0f}s)", flush=True)
@@ -192,7 +210,8 @@ def cmd_compare(a):
 def cmd_grip(a):
     """Per policy: success, stacked, cube lifted >= 2 cm, and grip diagnostics (rows from runs with env.diag)."""
     rows = [json.loads(line) for line in open(pathlib.Path(a.out) / "results.jsonl")]
-    cols = ("grip_cmd_max", "grip_cmd_contact_max", "grip_meas_max", "pad_force_max", "contact_steps")
+    cols = ("grip_cmd_max", "grip_cmd_contact_max", "grip_meas_max", "pad_force_max", "contact_steps",
+            "regrasps", "assists", "assists_top", "assists_reached")
     print(f"| policy | episodes | success | stacked | lifted 2 cm | " + " | ".join(f"mean {c}" for c in cols) + " |")
     print("|---" * (5 + len(cols)) + "|")
     for name in a.names:
@@ -224,6 +243,15 @@ def main():
     r.add_argument("--ensemble-m", type=float, default=0.01, help="ensembling weight exp(-m * i), i = 0 oldest")
     r.add_argument("--gripper-close", type=float, help="ACT gripper target that latches the gripper fully closed")
     r.add_argument("--gripper-open", type=float, help="ACT gripper target that releases the latch (default close/2)")
+    r.add_argument("--regrasp", action="store_true", help="reopen the gripper after it closes on nothing")
+    r.add_argument("--regrasp-closed", type=float, default=0.9, help="measured closure that counts as an empty close")
+    r.add_argument("--regrasp-rows", type=int, default=10, help="chunk rows to hold the gripper open")
+    r.add_argument("--regrasp-max", type=int, default=3, help="re-grasps per episode")
+    r.add_argument("--assist", action="store_true", help="DIAGNOSTIC: IK-assisted grasp with the true cube pose")
+    r.add_argument("--assist-cube", choices=("nearest", "top"), default="nearest")
+    r.add_argument("--assist-trigger", type=float, default=0.5, help="ACT gripper target that starts the assist")
+    r.add_argument("--assist-radius", type=float, default=0.08, help="max xy distance gripper-cube to assist, m")
+    r.add_argument("--assist-max", type=int, default=3, help="assisted grasps per episode")
     c = sp.add_parser("compare")
     c.add_argument("out")
     c.add_argument("a", help="policy name, e.g. the ACT-only baseline")

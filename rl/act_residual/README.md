@@ -100,6 +100,31 @@ bash rl/act_residual/inference_sweep.sh report    # grip table + paired McNemar 
 deterministic ACT inference. Simulation on the GPU can still flip a few episodes, because the shards group the
 episodes differently. A large gap would mean the new code changed behavior.
 
+## Grasp help (`grasp_help.py`, `evaluate.py run`, no retraining)
+
+The diagnostics showed that grip force is not what fails. ACT-120k's fingers close on nothing in about half the `id`
+episodes (closure > 0.95, no lift). The latch and smoothing above can't fix that, because they don't move the gripper
+onto the cube. Two options aim at the miss itself:
+
+| Flag | Effect |
+|---|---|
+| `--regrasp [--regrasp-closed 0.9 --regrasp-rows 10 --regrasp-max 3]` | When the fingers have closed on nothing (measured closure ≥ 0.9 while ACT commands close and no cube is lifted 1 cm, for 2 rows), force the gripper open for 10 chunk rows, then give it back to ACT, so ACT can approach again. Uses only the gripper's own sensing. Arm untouched. |
+| `--assist [--assist-cube nearest\|top --assist-trigger 0.5 --assist-radius 0.08 --assist-max 3]` | **Diagnostic, uses the true cube poses.** When ACT starts to close (target ≥ 0.5, gripper still open) within 8 cm (xy) of a cube on the table, take over the arm. Keep the gripper open, then move the pinch point onto the cube center with the yaw snapped to the nearest cube face, as OCBench's scripted demos grasp. If the gripper is low and to the side, it rises 6 cm above the cube first. Close for 4 rows, then hand the arm back to ACT with the gripper held closed until ACT's target drops below 0.25. Arm targets come from OCBench's own IK (`cpu_env._ik`, the solver behind `joint_position_action`), at most 1.5 cm and 0.3 rad per row. `nearest` = the cube ACT went for (grasp precision only); `top` = the prompted top cube (also fixes the color choice). |
+
+The `--assist` success rate is a ceiling: what ACT would reach if every grasp it attempted landed. If it is much
+higher than ACT alone, missed grasps are the bottleneck and grasp precision (retraining, an arm residual) is worth the
+work. If it isn't, carrying and placing fail too. Result rows add counters: `regrasps`, `assists`, `assists_top`
+(assists on the prompted top cube), `assists_reached` (pinch within 6 mm and 0.08 rad of the grasp pose before
+closing).
+
+```bash
+bash rl/act_residual/grasp_sweep.sh           # act120k_regrasp, act120k_assist, act120k_assist_top, 2 shards each
+bash rl/act_residual/grasp_sweep.sh report    # grip table + paired McNemar of each vs act120k_diag
+```
+
+These were tested only in a toy kinematic stand-in (no MuJoCo on the laptop). Smoke-test on Burst first with
+`--limit 4`.
+
 ## Notes
 
 * This env executes targets through OCBench's own per-step joint-delta limit (the upstream adapter, as on

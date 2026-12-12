@@ -85,6 +85,9 @@ class ColoredStackEnv:
         # Inference-time gripper control (rl/act_residual/evaluate.py --gripper-close): called once per chunk row as
         # filter(commanded (N,), measured (N,)) -> gripper targets (N,); may keep per-world state (reset(n)).
         self.gripper_filter = None
+        # Further per-row filters (rl/act_residual/grasp_help.py --regrasp / --assist), applied in order after
+        # gripper_filter: filter(env, target (N, 7), measured (N, 7)) -> target; reset(n) on each episode batch.
+        self.row_filters = []
         self.diag = None  # per-episode grip diagnostics, see _update_diag
 
     # ------------------------------------------------------------------ rendering with per-world colors
@@ -146,6 +149,8 @@ class ColoredStackEnv:
         self._cmd = np.zeros(n, np.float32)
         if self.gripper_filter is not None and hasattr(self.gripper_filter, "reset"):
             self.gripper_filter.reset(n)
+        for f in self.row_filters:
+            f.reset(n)
         self.last_events = []
         if self.event_logging:
             self._prepare_event_geom_ids()
@@ -172,6 +177,11 @@ class ColoredStackEnv:
         bot = np.stack([qp[i, self.addrs[1 - self.top_idx[i]]:self.addrs[1 - self.top_idx[i]] + 3] for i in range(self.n)])
         return top, bot
 
+    def cube_rise(self):
+        """(N, 2) current rise of each cube above its start height, m (cube order as self.addrs)."""
+        qp = np.asarray(self.ad._last_arrays["qpos"])
+        return np.stack([qp[:, a + 2] for a in self.addrs], axis=1) - self._cube_z0
+
     def progress(self):
         top, bot = self._cubes()
         lift = np.clip((top[:, 2] - self.z0) / LIFT_FULL, 0.0, 1.0)
@@ -197,6 +207,8 @@ class ColoredStackEnv:
             target[~self.live] = q[~self.live, :7]
             if self.gripper_filter is not None:
                 target[:, 6] = np.where(self.live, self.gripper_filter(target[:, 6].copy(), q[:, 6]), target[:, 6])
+            for f in self.row_filters:
+                target[:] = np.where(self.live[:, None], f(self, target.copy(), q), target)
             self._cmd[:] = target[:, 6]
             for _ in range(self.hold):
                 _, _, term, trunc, info = self.ad.step(target, absolute=True)
