@@ -1,0 +1,1546 @@
+{
+ "act120k": {
+  "id": {
+   "episodes": 240,
+   "success": 0.05,
+   "stacked": 0.06666666666666667,
+   "order_given_stacked": 0.75
+  },
+  "pairs": {
+   "blue on green": {
+    "n": 20,
+    "success": 0.05
+   },
+   "blue on purple": {
+    "n": 20,
+    "success": 0.05
+   },
+   "green on blue": {
+    "n": 20,
+    "success": 0.1
+   },
+   "green on purple": {
+    "n": 20,
+    "success": 0.1
+   },
+   "purple on blue": {
+    "n": 20,
+    "success": 0.1
+   },
+   "purple on green": {
+    "n": 20,
+    "success": 0.1
+   },
+   "purple on red": {
+    "n": 20,
+    "success": 0.0
+   },
+   "red on blue": {
+    "n": 20,
+    "success": 0.0
+   },
+   "red on yellow": {
+    "n": 20,
+    "success": 0.05
+   },
+   "yellow on green": {
+    "n": 20,
+    "success": 0.0
+   },
+   "yellow on purple": {
+    "n": 20,
+    "success": 0.05
+   },
+   "yellow on red": {
+    "n": 20,
+    "success": 0.0
+   }
+  }
+ },
+ "act120k_boot": {
+  "id": {
+   "episodes": 240,
+   "success": 0.008333333333333333,
+   "stacked": 0.020833333333333332,
+   "order_given_stacked": 0.4
+  },
+  "pairs": {
+   "blue on green": {
+    "n": 20,
+    "success": 0.05
+   },
+   "blue on purple": {
+    "n": 20,
+    "success": 0.0
+   },
+   "green on blue": {
+    "n": 20,
+    "success": 0.0
+   },
+   "green on purple": {
+    "n": 20,
+    "success": 0.0
+   },
+   "purple on blue": {
+    "n": 20,
+    "success": 0.0
+   },
+   "purple on green": {
+    "n": 20,
+    "success": 0.0
+   },
+   "purple on red": {
+    "n": 20,
+    "success": 0.0
+   },
+   "red on blue": {
+    "n": 20,
+    "success": 0.0
+   },
+   "red on yellow": {
+    "n": 20,
+    "success": 0.05
+   },
+   "yellow on green": {
+    "n": 20,
+    "success": 0.0
+   },
+   "yellow on purple": {
+    "n": 20,
+    "success": 0.0
+   },
+   "yellow on red": {
+    "n": 20,
+    "success": 0.0
+   }
+  }
+ },
+ "act120k_orig": {
+  "id": {
+   "episodes": 240,
+   "success": 0.0125,
+   "stacked": 0.020833333333333332,
+   "order_given_stacked": 0.6
+  },
+  "pairs": {
+   "blue on green": {
+    "n": 20,
+    "success": 0.0
+   },
+   "blue on purple": {
+    "n": 20,
+    "success": 0.0
+   },
+   "green on blue": {
+    "n": 20,
+    "success": 0.0
+   },
+   "green on purple": {
+    "n": 20,
+    "success": 0.0
+   },
+   "purple on blue": {
+    "n": 20,
+    "success": 0.05
+   },
+   "purple on green": {
+    "n": 20,
+    "success": 0.0
+   },
+   "purple on red": {
+    "n": 20,
+    "success": 0.0
+   },
+   "red on blue": {
+    "n": 20,
+    "success": 0.0
+   },
+   "red on yellow": {
+    "n": 20,
+    "success": 0.05
+   },
+   "yellow on green": {
+    "n": 20,
+    "success": 0.0
+   },
+   "yellow on purple": {
+    "n": 20,
+    "success": 0.05
+   },
+   "yellow on red": {
+    "n": 20,
+    "success": 0.0
+   }
+  }
+ },
+ "act120k_wrong1": {
+  "id": {
+   "episodes": 240,
+   "success": 0.0,
+   "stacked": 0.0,
+   "order_given_stacked": null
+  },
+  "pairs": {
+   "blue on green": {
+    "n": 20,
+    "success": 0.0
+   },
+   "blue on purple": {
+    "n": 20,
+    "success": 0.0
+   },
+   "green on blue": {
+    "n": 20,
+    "success": 0.0
+   },
+   "green on purple": {
+    "n": 20,
+    "success": 0.0
+   },
+   "purple on blue": {
+    "n": 20,
+    "success": 0.0
+   },
+   "purple on green": {
+    "n": 20,
+    "success": 0.0
+   },
+   "purple on red": {
+    "n": 20,
+    "success": 0.0
+   },
+   "red on blue": {
+    "n": 20,
+    "success": 0.0
+   },
+   "red on yellow": {
+    "n": 20,
+    "success": 0.0
+   },
+   "yellow on green": {
+    "n": 20,
+    "success": 0.0
+   },
+   "yellow on purple": {
+    "n": 20,
+    "success": 0.0
+   },
+   "yellow on red": {
+    "n": 20,
+    "success": 0.0
+   }
+  }
+ },
+ "base": {
+  "id": {
+   "episodes": 240,
+   "success": 0.5333333333333333,
+   "stacked": 0.5375,
+   "order_given_stacked": 0.9922480620155039
+  },
+  "swap": {
+   "episodes": 80,
+   "success": 0.4,
+   "stacked": 0.4,
+   "order_given_stacked": 1.0
+  },
+  "never": {
+   "episodes": 80,
+   "success": 0.5375,
+   "stacked": 0.5375,
+   "order_given_stacked": 1.0
+  },
+  "ood": {
+   "episodes": 416,
+   "success": 0.5336538461538461,
+   "stacked": 0.5408653846153846,
+   "order_given_stacked": 0.9866666666666667
+  },
+  "ood: one new": {
+   "episodes": 320,
+   "success": 0.540625,
+   "stacked": 0.540625,
+   "order_given_stacked": 1.0
+  },
+  "ood: both new": {
+   "episodes": 96,
+   "success": 0.5104166666666666,
+   "stacked": 0.5416666666666666,
+   "order_given_stacked": 0.9423076923076923
+  },
+  "pairs": {
+   "blue on brown": {
+    "n": 8,
+    "success": 0.375
+   },
+   "blue on cyan": {
+    "n": 8,
+    "success": 0.5
+   },
+   "blue on green": {
+    "n": 20,
+    "success": 0.5
+   },
+   "blue on orange": {
+    "n": 8,
+    "success": 0.5
+   },
+   "blue on pink": {
+    "n": 8,
+    "success": 0.5
+   },
+   "blue on purple": {
+    "n": 20,
+    "success": 0.45
+   },
+   "blue on red": {
+    "n": 20,
+    "success": 0.45
+   },
+   "blue on yellow": {
+    "n": 20,
+    "success": 0.6
+   },
+   "brown on blue": {
+    "n": 8,
+    "success": 0.5
+   },
+   "brown on cyan": {
+    "n": 8,
+    "success": 0.625
+   },
+   "brown on green": {
+    "n": 8,
+    "success": 0.625
+   },
+   "brown on orange": {
+    "n": 8,
+    "success": 0.375
+   },
+   "brown on pink": {
+    "n": 8,
+    "success": 0.625
+   },
+   "brown on purple": {
+    "n": 8,
+    "success": 0.625
+   },
+   "brown on red": {
+    "n": 8,
+    "success": 0.25
+   },
+   "brown on yellow": {
+    "n": 8,
+    "success": 0.625
+   },
+   "cyan on blue": {
+    "n": 8,
+    "success": 0.5
+   },
+   "cyan on brown": {
+    "n": 8,
+    "success": 0.75
+   },
+   "cyan on green": {
+    "n": 8,
+    "success": 0.25
+   },
+   "cyan on orange": {
+    "n": 8,
+    "success": 0.375
+   },
+   "cyan on pink": {
+    "n": 8,
+    "success": 0.375
+   },
+   "cyan on purple": {
+    "n": 8,
+    "success": 0.75
+   },
+   "cyan on red": {
+    "n": 8,
+    "success": 0.625
+   },
+   "cyan on yellow": {
+    "n": 8,
+    "success": 0.25
+   },
+   "green on blue": {
+    "n": 20,
+    "success": 0.4
+   },
+   "green on brown": {
+    "n": 8,
+    "success": 0.75
+   },
+   "green on cyan": {
+    "n": 8,
+    "success": 0.625
+   },
+   "green on orange": {
+    "n": 8,
+    "success": 0.625
+   },
+   "green on pink": {
+    "n": 8,
+    "success": 0.75
+   },
+   "green on purple": {
+    "n": 20,
+    "success": 0.5
+   },
+   "green on red": {
+    "n": 20,
+    "success": 0.5
+   },
+   "green on yellow": {
+    "n": 20,
+    "success": 0.5
+   },
+   "orange on blue": {
+    "n": 8,
+    "success": 0.25
+   },
+   "orange on brown": {
+    "n": 8,
+    "success": 0.25
+   },
+   "orange on cyan": {
+    "n": 8,
+    "success": 0.625
+   },
+   "orange on green": {
+    "n": 8,
+    "success": 0.875
+   },
+   "orange on pink": {
+    "n": 8,
+    "success": 0.375
+   },
+   "orange on purple": {
+    "n": 8,
+    "success": 0.625
+   },
+   "orange on red": {
+    "n": 8,
+    "success": 0.375
+   },
+   "orange on yellow": {
+    "n": 8,
+    "success": 0.75
+   },
+   "pink on blue": {
+    "n": 8,
+    "success": 0.5
+   },
+   "pink on brown": {
+    "n": 8,
+    "success": 0.5
+   },
+   "pink on cyan": {
+    "n": 8,
+    "success": 0.625
+   },
+   "pink on green": {
+    "n": 8,
+    "success": 0.875
+   },
+   "pink on orange": {
+    "n": 8,
+    "success": 0.625
+   },
+   "pink on purple": {
+    "n": 8,
+    "success": 0.125
+   },
+   "pink on red": {
+    "n": 8,
+    "success": 0.25
+   },
+   "pink on yellow": {
+    "n": 8,
+    "success": 0.5
+   },
+   "purple on blue": {
+    "n": 20,
+    "success": 0.6
+   },
+   "purple on brown": {
+    "n": 8,
+    "success": 0.5
+   },
+   "purple on cyan": {
+    "n": 8,
+    "success": 0.875
+   },
+   "purple on green": {
+    "n": 20,
+    "success": 0.6
+   },
+   "purple on orange": {
+    "n": 8,
+    "success": 0.375
+   },
+   "purple on pink": {
+    "n": 8,
+    "success": 0.625
+   },
+   "purple on red": {
+    "n": 20,
+    "success": 0.55
+   },
+   "purple on yellow": {
+    "n": 20,
+    "success": 0.45
+   },
+   "red on blue": {
+    "n": 20,
+    "success": 0.5
+   },
+   "red on brown": {
+    "n": 8,
+    "success": 0.375
+   },
+   "red on cyan": {
+    "n": 8,
+    "success": 0.625
+   },
+   "red on green": {
+    "n": 20,
+    "success": 0.6
+   },
+   "red on orange": {
+    "n": 8,
+    "success": 0.5
+   },
+   "red on pink": {
+    "n": 8,
+    "success": 0.75
+   },
+   "red on purple": {
+    "n": 20,
+    "success": 0.2
+   },
+   "red on yellow": {
+    "n": 20,
+    "success": 0.55
+   },
+   "yellow on blue": {
+    "n": 20,
+    "success": 0.45
+   },
+   "yellow on brown": {
+    "n": 8,
+    "success": 0.875
+   },
+   "yellow on cyan": {
+    "n": 8,
+    "success": 0.75
+   },
+   "yellow on green": {
+    "n": 20,
+    "success": 0.55
+   },
+   "yellow on orange": {
+    "n": 8,
+    "success": 0.5
+   },
+   "yellow on pink": {
+    "n": 8,
+    "success": 0.125
+   },
+   "yellow on purple": {
+    "n": 20,
+    "success": 0.55
+   },
+   "yellow on red": {
+    "n": 20,
+    "success": 0.65
+   }
+  }
+ },
+ "dsrl_dense05": {
+  "id": {
+   "episodes": 120,
+   "success": 0.48333333333333334,
+   "stacked": 0.48333333333333334,
+   "order_given_stacked": 1.0
+  },
+  "swap": {
+   "episodes": 40,
+   "success": 0.325,
+   "stacked": 0.325,
+   "order_given_stacked": 1.0
+  },
+  "never": {
+   "episodes": 40,
+   "success": 0.55,
+   "stacked": 0.55,
+   "order_given_stacked": 1.0
+  },
+  "ood": {
+   "episodes": 208,
+   "success": 0.5528846153846154,
+   "stacked": 0.5625,
+   "order_given_stacked": 0.9829059829059829
+  },
+  "ood: one new": {
+   "episodes": 160,
+   "success": 0.55625,
+   "stacked": 0.5625,
+   "order_given_stacked": 0.9888888888888889
+  },
+  "ood: both new": {
+   "episodes": 48,
+   "success": 0.5416666666666666,
+   "stacked": 0.5625,
+   "order_given_stacked": 0.9629629629629629
+  },
+  "pairs": {
+   "blue on brown": {
+    "n": 4,
+    "success": 0.25
+   },
+   "blue on cyan": {
+    "n": 4,
+    "success": 0.25
+   },
+   "blue on green": {
+    "n": 10,
+    "success": 0.4
+   },
+   "blue on orange": {
+    "n": 4,
+    "success": 0.5
+   },
+   "blue on pink": {
+    "n": 4,
+    "success": 0.5
+   },
+   "blue on purple": {
+    "n": 10,
+    "success": 0.5
+   },
+   "blue on red": {
+    "n": 10,
+    "success": 0.2
+   },
+   "blue on yellow": {
+    "n": 10,
+    "success": 0.7
+   },
+   "brown on blue": {
+    "n": 4,
+    "success": 0.5
+   },
+   "brown on cyan": {
+    "n": 4,
+    "success": 0.75
+   },
+   "brown on green": {
+    "n": 4,
+    "success": 0.25
+   },
+   "brown on orange": {
+    "n": 4,
+    "success": 0.5
+   },
+   "brown on pink": {
+    "n": 4,
+    "success": 0.75
+   },
+   "brown on purple": {
+    "n": 4,
+    "success": 0.25
+   },
+   "brown on red": {
+    "n": 4,
+    "success": 0.25
+   },
+   "brown on yellow": {
+    "n": 4,
+    "success": 0.0
+   },
+   "cyan on blue": {
+    "n": 4,
+    "success": 0.5
+   },
+   "cyan on brown": {
+    "n": 4,
+    "success": 0.5
+   },
+   "cyan on green": {
+    "n": 4,
+    "success": 0.5
+   },
+   "cyan on orange": {
+    "n": 4,
+    "success": 0.5
+   },
+   "cyan on pink": {
+    "n": 4,
+    "success": 0.75
+   },
+   "cyan on purple": {
+    "n": 4,
+    "success": 0.75
+   },
+   "cyan on red": {
+    "n": 4,
+    "success": 0.75
+   },
+   "cyan on yellow": {
+    "n": 4,
+    "success": 0.75
+   },
+   "green on blue": {
+    "n": 10,
+    "success": 0.3
+   },
+   "green on brown": {
+    "n": 4,
+    "success": 0.75
+   },
+   "green on cyan": {
+    "n": 4,
+    "success": 0.75
+   },
+   "green on orange": {
+    "n": 4,
+    "success": 0.75
+   },
+   "green on pink": {
+    "n": 4,
+    "success": 0.75
+   },
+   "green on purple": {
+    "n": 10,
+    "success": 0.6
+   },
+   "green on red": {
+    "n": 10,
+    "success": 0.5
+   },
+   "green on yellow": {
+    "n": 10,
+    "success": 0.4
+   },
+   "orange on blue": {
+    "n": 4,
+    "success": 0.0
+   },
+   "orange on brown": {
+    "n": 4,
+    "success": 0.25
+   },
+   "orange on cyan": {
+    "n": 4,
+    "success": 0.75
+   },
+   "orange on green": {
+    "n": 4,
+    "success": 0.75
+   },
+   "orange on pink": {
+    "n": 4,
+    "success": 0.25
+   },
+   "orange on purple": {
+    "n": 4,
+    "success": 0.5
+   },
+   "orange on red": {
+    "n": 4,
+    "success": 0.5
+   },
+   "orange on yellow": {
+    "n": 4,
+    "success": 0.5
+   },
+   "pink on blue": {
+    "n": 4,
+    "success": 0.75
+   },
+   "pink on brown": {
+    "n": 4,
+    "success": 0.75
+   },
+   "pink on cyan": {
+    "n": 4,
+    "success": 0.25
+   },
+   "pink on green": {
+    "n": 4,
+    "success": 0.75
+   },
+   "pink on orange": {
+    "n": 4,
+    "success": 0.5
+   },
+   "pink on purple": {
+    "n": 4,
+    "success": 0.5
+   },
+   "pink on red": {
+    "n": 4,
+    "success": 0.75
+   },
+   "pink on yellow": {
+    "n": 4,
+    "success": 1.0
+   },
+   "purple on blue": {
+    "n": 10,
+    "success": 0.3
+   },
+   "purple on brown": {
+    "n": 4,
+    "success": 0.75
+   },
+   "purple on cyan": {
+    "n": 4,
+    "success": 0.75
+   },
+   "purple on green": {
+    "n": 10,
+    "success": 0.3
+   },
+   "purple on orange": {
+    "n": 4,
+    "success": 0.5
+   },
+   "purple on pink": {
+    "n": 4,
+    "success": 0.5
+   },
+   "purple on red": {
+    "n": 10,
+    "success": 0.5
+   },
+   "purple on yellow": {
+    "n": 10,
+    "success": 0.3
+   },
+   "red on blue": {
+    "n": 10,
+    "success": 0.6
+   },
+   "red on brown": {
+    "n": 4,
+    "success": 0.25
+   },
+   "red on cyan": {
+    "n": 4,
+    "success": 0.5
+   },
+   "red on green": {
+    "n": 10,
+    "success": 0.6
+   },
+   "red on orange": {
+    "n": 4,
+    "success": 0.5
+   },
+   "red on pink": {
+    "n": 4,
+    "success": 0.5
+   },
+   "red on purple": {
+    "n": 10,
+    "success": 0.4
+   },
+   "red on yellow": {
+    "n": 10,
+    "success": 0.5
+   },
+   "yellow on blue": {
+    "n": 10,
+    "success": 0.4
+   },
+   "yellow on brown": {
+    "n": 4,
+    "success": 1.0
+   },
+   "yellow on cyan": {
+    "n": 4,
+    "success": 1.0
+   },
+   "yellow on green": {
+    "n": 10,
+    "success": 0.6
+   },
+   "yellow on orange": {
+    "n": 4,
+    "success": 0.25
+   },
+   "yellow on pink": {
+    "n": 4,
+    "success": 0.75
+   },
+   "yellow on purple": {
+    "n": 10,
+    "success": 0.5
+   },
+   "yellow on red": {
+    "n": 10,
+    "success": 0.7
+   }
+  }
+ },
+ "dsrl_dense05b": {
+  "id": {
+   "episodes": 240,
+   "success": 0.5708333333333333,
+   "stacked": 0.5708333333333333,
+   "order_given_stacked": 1.0
+  },
+  "swap": {
+   "episodes": 80,
+   "success": 0.5125,
+   "stacked": 0.5125,
+   "order_given_stacked": 1.0
+  },
+  "never": {
+   "episodes": 80,
+   "success": 0.5,
+   "stacked": 0.5,
+   "order_given_stacked": 1.0
+  },
+  "ood": {
+   "episodes": 416,
+   "success": 0.5456730769230769,
+   "stacked": 0.5673076923076923,
+   "order_given_stacked": 0.961864406779661
+  },
+  "ood: one new": {
+   "episodes": 320,
+   "success": 0.553125,
+   "stacked": 0.559375,
+   "order_given_stacked": 0.9888268156424581
+  },
+  "ood: both new": {
+   "episodes": 96,
+   "success": 0.5208333333333334,
+   "stacked": 0.59375,
+   "order_given_stacked": 0.8771929824561403
+  },
+  "pairs": {
+   "blue on brown": {
+    "n": 8,
+    "success": 0.5
+   },
+   "blue on cyan": {
+    "n": 8,
+    "success": 0.625
+   },
+   "blue on green": {
+    "n": 20,
+    "success": 0.4
+   },
+   "blue on orange": {
+    "n": 8,
+    "success": 0.5
+   },
+   "blue on pink": {
+    "n": 8,
+    "success": 0.875
+   },
+   "blue on purple": {
+    "n": 20,
+    "success": 0.45
+   },
+   "blue on red": {
+    "n": 20,
+    "success": 0.45
+   },
+   "blue on yellow": {
+    "n": 20,
+    "success": 0.5
+   },
+   "brown on blue": {
+    "n": 8,
+    "success": 0.375
+   },
+   "brown on cyan": {
+    "n": 8,
+    "success": 0.625
+   },
+   "brown on green": {
+    "n": 8,
+    "success": 0.625
+   },
+   "brown on orange": {
+    "n": 8,
+    "success": 0.375
+   },
+   "brown on pink": {
+    "n": 8,
+    "success": 1.0
+   },
+   "brown on purple": {
+    "n": 8,
+    "success": 0.375
+   },
+   "brown on red": {
+    "n": 8,
+    "success": 0.5
+   },
+   "brown on yellow": {
+    "n": 8,
+    "success": 0.5
+   },
+   "cyan on blue": {
+    "n": 8,
+    "success": 0.125
+   },
+   "cyan on brown": {
+    "n": 8,
+    "success": 0.875
+   },
+   "cyan on green": {
+    "n": 8,
+    "success": 0.375
+   },
+   "cyan on orange": {
+    "n": 8,
+    "success": 0.5
+   },
+   "cyan on pink": {
+    "n": 8,
+    "success": 0.375
+   },
+   "cyan on purple": {
+    "n": 8,
+    "success": 0.5
+   },
+   "cyan on red": {
+    "n": 8,
+    "success": 0.75
+   },
+   "cyan on yellow": {
+    "n": 8,
+    "success": 0.5
+   },
+   "green on blue": {
+    "n": 20,
+    "success": 0.5
+   },
+   "green on brown": {
+    "n": 8,
+    "success": 0.75
+   },
+   "green on cyan": {
+    "n": 8,
+    "success": 0.75
+   },
+   "green on orange": {
+    "n": 8,
+    "success": 0.625
+   },
+   "green on pink": {
+    "n": 8,
+    "success": 0.75
+   },
+   "green on purple": {
+    "n": 20,
+    "success": 0.55
+   },
+   "green on red": {
+    "n": 20,
+    "success": 0.5
+   },
+   "green on yellow": {
+    "n": 20,
+    "success": 0.7
+   },
+   "orange on blue": {
+    "n": 8,
+    "success": 0.625
+   },
+   "orange on brown": {
+    "n": 8,
+    "success": 0.0
+   },
+   "orange on cyan": {
+    "n": 8,
+    "success": 0.75
+   },
+   "orange on green": {
+    "n": 8,
+    "success": 0.625
+   },
+   "orange on pink": {
+    "n": 8,
+    "success": 0.375
+   },
+   "orange on purple": {
+    "n": 8,
+    "success": 0.625
+   },
+   "orange on red": {
+    "n": 8,
+    "success": 0.25
+   },
+   "orange on yellow": {
+    "n": 8,
+    "success": 0.875
+   },
+   "pink on blue": {
+    "n": 8,
+    "success": 0.5
+   },
+   "pink on brown": {
+    "n": 8,
+    "success": 0.5
+   },
+   "pink on cyan": {
+    "n": 8,
+    "success": 0.375
+   },
+   "pink on green": {
+    "n": 8,
+    "success": 0.75
+   },
+   "pink on orange": {
+    "n": 8,
+    "success": 0.5
+   },
+   "pink on purple": {
+    "n": 8,
+    "success": 0.5
+   },
+   "pink on red": {
+    "n": 8,
+    "success": 0.125
+   },
+   "pink on yellow": {
+    "n": 8,
+    "success": 0.625
+   },
+   "purple on blue": {
+    "n": 20,
+    "success": 0.65
+   },
+   "purple on brown": {
+    "n": 8,
+    "success": 0.625
+   },
+   "purple on cyan": {
+    "n": 8,
+    "success": 0.75
+   },
+   "purple on green": {
+    "n": 20,
+    "success": 0.6
+   },
+   "purple on orange": {
+    "n": 8,
+    "success": 0.625
+   },
+   "purple on pink": {
+    "n": 8,
+    "success": 0.625
+   },
+   "purple on red": {
+    "n": 20,
+    "success": 0.7
+   },
+   "purple on yellow": {
+    "n": 20,
+    "success": 0.5
+   },
+   "red on blue": {
+    "n": 20,
+    "success": 0.5
+   },
+   "red on brown": {
+    "n": 8,
+    "success": 0.875
+   },
+   "red on cyan": {
+    "n": 8,
+    "success": 0.625
+   },
+   "red on green": {
+    "n": 20,
+    "success": 0.5
+   },
+   "red on orange": {
+    "n": 8,
+    "success": 0.5
+   },
+   "red on pink": {
+    "n": 8,
+    "success": 0.25
+   },
+   "red on purple": {
+    "n": 20,
+    "success": 0.4
+   },
+   "red on yellow": {
+    "n": 20,
+    "success": 0.7
+   },
+   "yellow on blue": {
+    "n": 20,
+    "success": 0.5
+   },
+   "yellow on brown": {
+    "n": 8,
+    "success": 0.5
+   },
+   "yellow on cyan": {
+    "n": 8,
+    "success": 0.625
+   },
+   "yellow on green": {
+    "n": 20,
+    "success": 0.7
+   },
+   "yellow on orange": {
+    "n": 8,
+    "success": 0.375
+   },
+   "yellow on pink": {
+    "n": 8,
+    "success": 0.25
+   },
+   "yellow on purple": {
+    "n": 20,
+    "success": 0.4
+   },
+   "yellow on red": {
+    "n": 20,
+    "success": 0.7
+   }
+  }
+ },
+ "dsrl_sparseb": {
+  "id": {
+   "episodes": 240,
+   "success": 0.5291666666666667,
+   "stacked": 0.5291666666666667,
+   "order_given_stacked": 1.0
+  },
+  "swap": {
+   "episodes": 80,
+   "success": 0.425,
+   "stacked": 0.425,
+   "order_given_stacked": 1.0
+  },
+  "never": {
+   "episodes": 80,
+   "success": 0.5625,
+   "stacked": 0.5625,
+   "order_given_stacked": 1.0
+  },
+  "ood": {
+   "episodes": 416,
+   "success": 0.5456730769230769,
+   "stacked": 0.5625,
+   "order_given_stacked": 0.9700854700854701
+  },
+  "ood: one new": {
+   "episodes": 320,
+   "success": 0.5625,
+   "stacked": 0.56875,
+   "order_given_stacked": 0.989010989010989
+  },
+  "ood: both new": {
+   "episodes": 96,
+   "success": 0.4895833333333333,
+   "stacked": 0.5416666666666666,
+   "order_given_stacked": 0.9038461538461539
+  },
+  "pairs": {
+   "blue on brown": {
+    "n": 8,
+    "success": 0.5
+   },
+   "blue on cyan": {
+    "n": 8,
+    "success": 0.5
+   },
+   "blue on green": {
+    "n": 20,
+    "success": 0.4
+   },
+   "blue on orange": {
+    "n": 8,
+    "success": 0.625
+   },
+   "blue on pink": {
+    "n": 8,
+    "success": 0.75
+   },
+   "blue on purple": {
+    "n": 20,
+    "success": 0.35
+   },
+   "blue on red": {
+    "n": 20,
+    "success": 0.5
+   },
+   "blue on yellow": {
+    "n": 20,
+    "success": 0.7
+   },
+   "brown on blue": {
+    "n": 8,
+    "success": 0.75
+   },
+   "brown on cyan": {
+    "n": 8,
+    "success": 0.75
+   },
+   "brown on green": {
+    "n": 8,
+    "success": 0.75
+   },
+   "brown on orange": {
+    "n": 8,
+    "success": 0.375
+   },
+   "brown on pink": {
+    "n": 8,
+    "success": 0.875
+   },
+   "brown on purple": {
+    "n": 8,
+    "success": 0.5
+   },
+   "brown on red": {
+    "n": 8,
+    "success": 0.625
+   },
+   "brown on yellow": {
+    "n": 8,
+    "success": 0.625
+   },
+   "cyan on blue": {
+    "n": 8,
+    "success": 0.25
+   },
+   "cyan on brown": {
+    "n": 8,
+    "success": 0.875
+   },
+   "cyan on green": {
+    "n": 8,
+    "success": 0.5
+   },
+   "cyan on orange": {
+    "n": 8,
+    "success": 0.375
+   },
+   "cyan on pink": {
+    "n": 8,
+    "success": 0.5
+   },
+   "cyan on purple": {
+    "n": 8,
+    "success": 0.5
+   },
+   "cyan on red": {
+    "n": 8,
+    "success": 0.75
+   },
+   "cyan on yellow": {
+    "n": 8,
+    "success": 0.625
+   },
+   "green on blue": {
+    "n": 20,
+    "success": 0.55
+   },
+   "green on brown": {
+    "n": 8,
+    "success": 0.625
+   },
+   "green on cyan": {
+    "n": 8,
+    "success": 0.375
+   },
+   "green on orange": {
+    "n": 8,
+    "success": 0.625
+   },
+   "green on pink": {
+    "n": 8,
+    "success": 0.75
+   },
+   "green on purple": {
+    "n": 20,
+    "success": 0.35
+   },
+   "green on red": {
+    "n": 20,
+    "success": 0.45
+   },
+   "green on yellow": {
+    "n": 20,
+    "success": 0.5
+   },
+   "orange on blue": {
+    "n": 8,
+    "success": 0.25
+   },
+   "orange on brown": {
+    "n": 8,
+    "success": 0.25
+   },
+   "orange on cyan": {
+    "n": 8,
+    "success": 0.5
+   },
+   "orange on green": {
+    "n": 8,
+    "success": 0.625
+   },
+   "orange on pink": {
+    "n": 8,
+    "success": 0.25
+   },
+   "orange on purple": {
+    "n": 8,
+    "success": 0.75
+   },
+   "orange on red": {
+    "n": 8,
+    "success": 0.5
+   },
+   "orange on yellow": {
+    "n": 8,
+    "success": 0.75
+   },
+   "pink on blue": {
+    "n": 8,
+    "success": 0.625
+   },
+   "pink on brown": {
+    "n": 8,
+    "success": 0.5
+   },
+   "pink on cyan": {
+    "n": 8,
+    "success": 0.25
+   },
+   "pink on green": {
+    "n": 8,
+    "success": 0.5
+   },
+   "pink on orange": {
+    "n": 8,
+    "success": 0.375
+   },
+   "pink on purple": {
+    "n": 8,
+    "success": 0.375
+   },
+   "pink on red": {
+    "n": 8,
+    "success": 0.375
+   },
+   "pink on yellow": {
+    "n": 8,
+    "success": 0.625
+   },
+   "purple on blue": {
+    "n": 20,
+    "success": 0.65
+   },
+   "purple on brown": {
+    "n": 8,
+    "success": 0.5
+   },
+   "purple on cyan": {
+    "n": 8,
+    "success": 0.75
+   },
+   "purple on green": {
+    "n": 20,
+    "success": 0.6
+   },
+   "purple on orange": {
+    "n": 8,
+    "success": 0.625
+   },
+   "purple on pink": {
+    "n": 8,
+    "success": 0.625
+   },
+   "purple on red": {
+    "n": 20,
+    "success": 0.55
+   },
+   "purple on yellow": {
+    "n": 20,
+    "success": 0.5
+   },
+   "red on blue": {
+    "n": 20,
+    "success": 0.6
+   },
+   "red on brown": {
+    "n": 8,
+    "success": 0.75
+   },
+   "red on cyan": {
+    "n": 8,
+    "success": 0.25
+   },
+   "red on green": {
+    "n": 20,
+    "success": 0.65
+   },
+   "red on orange": {
+    "n": 8,
+    "success": 0.625
+   },
+   "red on pink": {
+    "n": 8,
+    "success": 0.0
+   },
+   "red on purple": {
+    "n": 20,
+    "success": 0.2
+   },
+   "red on yellow": {
+    "n": 20,
+    "success": 0.7
+   },
+   "yellow on blue": {
+    "n": 20,
+    "success": 0.45
+   },
+   "yellow on brown": {
+    "n": 8,
+    "success": 0.75
+   },
+   "yellow on cyan": {
+    "n": 8,
+    "success": 0.625
+   },
+   "yellow on green": {
+    "n": 20,
+    "success": 0.7
+   },
+   "yellow on orange": {
+    "n": 8,
+    "success": 0.5
+   },
+   "yellow on pink": {
+    "n": 8,
+    "success": 0.5
+   },
+   "yellow on purple": {
+    "n": 20,
+    "success": 0.4
+   },
+   "yellow on red": {
+    "n": 20,
+    "success": 0.5
+   }
+  }
+ }
+}

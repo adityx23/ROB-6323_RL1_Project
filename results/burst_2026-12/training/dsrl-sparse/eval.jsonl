@@ -1,0 +1,10 @@
+{"it": 10, "success": 0.59375, "stacked": 0.59375, "episodes": 32}
+{"it": 20, "success": 0.5, "stacked": 0.5, "episodes": 32}
+{"it": 30, "success": 0.59375, "stacked": 0.59375, "episodes": 32}
+{"it": 40, "success": 0.53125, "stacked": 0.53125, "episodes": 32}
+{"it": 50, "success": 0.59375, "stacked": 0.59375, "episodes": 32}
+{"it": 60, "success": 0.5625, "stacked": 0.5625, "episodes": 32}
+{"it": 70, "success": 0.75, "stacked": 0.75, "episodes": 32}
+{"it": 80, "success": 0.5625, "stacked": 0.5625, "episodes": 32}
+{"it": 90, "success": 0.625, "stacked": 0.625, "episodes": 32}
+{"it": 100, "success": 0.625, "stacked": 0.625, "episodes": 32}

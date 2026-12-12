@@ -1,0 +1,135 @@
+{
+  "args": {
+    "checkpoint": "/scratch/mec9865/RL_Proj_Final/ROB-6323_RL1_Project/external/rlft-bench/runs/act/act_diverse_120k",
+    "out": "/scratch/mec9865/RL_Proj_Final/ROB-6323_RL1_Project/external/rlft-bench/runs/act_residual/wrong1",
+    "updates": 100000,
+    "num_envs": 8,
+    "rollout_steps": 128,
+    "max_episode_steps": 2500,
+    "warmup_steps": 0,
+    "progress_reward": 2.0,
+    "seed": 120017,
+    "max_hours": 7.0,
+    "checkpoint_every": 10,
+    "eval_every": 10,
+    "eval_episodes": 10,
+    "eval_seed": 920000,
+    "residual_scale": 0.05,
+    "learning_rate": 0.0003,
+    "rows_per_step": 5,
+    "hold": 5,
+    "coverage": 1.3,
+    "wrong_penalty": 1.0,
+    "time_penalty": 0.0,
+    "milestone": 0.0,
+    "bootstrap_timeouts": false,
+    "resume": true
+  },
+  "ppo_config": {
+    "obs_dim": 538,
+    "action_dim": 7,
+    "hidden_dim": 256,
+    "residual_scale": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05
+    ],
+    "actor_lr": 0.0003,
+    "critic_lr": 0.0003,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_ratio": 0.2,
+    "value_coef": 0.5,
+    "entropy_coef": 0.005,
+    "max_grad_norm": 0.5,
+    "epochs": 4,
+    "minibatch_size": 256
+  },
+  "device": "cuda",
+  "base_checkpoint": "/scratch/mec9865/RL_Proj_Final/ROB-6323_RL1_Project/external/rlft-bench/runs/act/act_diverse_120k",
+  "base_checkpoint_step": 120000,
+  "actor_observation": "mean pooled frozen ACT encoder tokens + 19D proprio + first absolute ACT target",
+  "residual_application": "same 7D offset added to first 5 rows of the 10-row ACT chunk",
+  "periodic_eval": {
+    "every_updates": 10,
+    "episodes": 10,
+    "fixed_seeds": [
+      920000,
+      920001,
+      920002,
+      920003,
+      920004,
+      920005,
+      920006,
+      920007,
+      920008,
+      920009
+    ],
+    "trained_pairs": [
+      [
+        "green",
+        "purple"
+      ],
+      [
+        "yellow",
+        "red"
+      ],
+      [
+        "purple",
+        "red"
+      ],
+      [
+        "blue",
+        "green"
+      ],
+      [
+        "blue",
+        "purple"
+      ],
+      [
+        "red",
+        "yellow"
+      ],
+      [
+        "yellow",
+        "purple"
+      ],
+      [
+        "yellow",
+        "green"
+      ],
+      [
+        "purple",
+        "blue"
+      ],
+      [
+        "purple",
+        "green"
+      ]
+    ],
+    "top_indices": [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "log_files": [
+    "train.jsonl",
+    "episodes.jsonl",
+    "decisions.jsonl",
+    "events.jsonl",
+    "eval_episodes.jsonl",
+    "eval_summary.jsonl"
+  ]
+}
