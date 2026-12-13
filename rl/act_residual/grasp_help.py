@@ -6,20 +6,25 @@ env.gripper_filter), live worlds only. `reset(n)` starts a batch; `stats` holds 
 evaluate.py writes into each results row.
 
 Regrasp (a policy-side trick, no privileged state beyond the gripper's own sensing):
-    When the fingers have closed on nothing (measured closure >= `closed` while ACT commands close and no cube is
-    lifted 1 cm, for `settle` rows in a row), force the gripper open for `rows` chunk rows, then hand it back to
-    ACT. ACT sees an open gripper in its state and image again and can approach a second time. At most `max_tries`
+    When the fingers have closed on nothing (measured closure >= `closed` while ACT commands at least `want` and no
+    cube is lifted 1 cm, for `settle` rows in a row), force the gripper open for `rows` chunk rows, then hand it back
+    to ACT. The env drives the fingers to ACT's target, so a miss leaves them at about ACT's command (~0.5 for
+    ACT-120k), while a 6 cm cube stops them earlier: `closed` must sit between the two (env.diag grip_meas_lift
+    measures the holding closure). ACT sees an open gripper in its state and image again and can approach a second time. At most `max_tries`
     per episode. ACT's arm targets are untouched.
 
 AssistedGrasp (a DIAGNOSTIC: it reads the simulator's true cube poses, so it is not a fair policy):
-    When ACT first commands close (target >= `trigger`) while the gripper is still open and a cube resting on the
-    table is within `radius` (xy) of the gripper's pinch point, take over the arm: keep the gripper open, move the
+    When ACT starts to close (target >= `trigger`; ACT ramps its target up, so `trigger` is low) and a cube resting
+    on the table is within `radius` (xy) of the gripper's pinch point, take over the arm: keep the gripper open, move the
     pinch point onto the cube center with the yaw snapped to the cube's nearest face (as OCBench's scripted
     demos grasp: oracles/primitives/cube.py), rising to `hover` above the cube first if the gripper is low and off
     to the side; then close for `close_rows` rows holding the pose, then give the arm back to ACT with the gripper
     held closed until ACT's own target falls below `release`. Arm targets come from OCBench's IK
     (env.cpu_env._ik, the controller behind manipulation_env.joint_position_action), at most `step` m and
-    `yaw_step` rad of pinch motion per chunk row. `cube="nearest"` grasps the cube ACT was going for (tests grasp
+    `yaw_step` rad of pinch motion per chunk row.
+    stats["close_dist_mm"]: distance from the pinch point to the nearest cube on the table the first time ACT's
+    target reaches `trigger` (-1 if it never does), i.e. how far off ACT's grasps are; recorded whether or not an
+    assist follows. `cube="nearest"` grasps the cube ACT was going for (tests grasp
     precision only); `cube="top"` grasps the prompted top cube (also fixes the color choice).
     The success rate with this on is a ceiling: what ACT would reach if every grasp it attempted landed.
 """
@@ -29,7 +34,6 @@ from __future__ import annotations
 import numpy as np
 
 ON_TABLE = 0.01  # m: a cube that rose less than this is still on the table
-OPEN_ENOUGH = 0.3  # measured closure below which the gripper counts as open (assist trigger)
 
 
 def _wrap(a):
@@ -37,10 +41,10 @@ def _wrap(a):
 
 
 class Regrasp:
-    def __init__(self, closed: float = 0.9, rows: int = 10, max_tries: int = 3, settle: int = 2):
+    def __init__(self, closed: float = 0.45, want: float = 0.3, rows: int = 10, max_tries: int = 3, settle: int = 2):
         if not 0.0 < closed <= 1.0 or rows < 1 or max_tries < 0 or settle < 1:
             raise ValueError("need 0 < closed <= 1, rows >= 1, max_tries >= 0, settle >= 1")
-        self.closed, self.rows, self.max_tries, self.settle = closed, rows, max_tries, settle
+        self.closed, self.want, self.rows, self.max_tries, self.settle = closed, want, rows, max_tries, settle
         self.reset(0)
 
     def reset(self, n):
@@ -50,7 +54,7 @@ class Regrasp:
 
     def __call__(self, env, target, q):
         lifted = (env.cube_rise() >= ON_TABLE).any(axis=1)
-        empty = (q[:, 6] >= self.closed) & (target[:, 6] >= 0.5) & ~lifted & (self.open_left == 0)
+        empty = (q[:, 6] >= self.closed) & (target[:, 6] >= self.want) & ~lifted & (self.open_left == 0)
         self.empty_rows = np.where(empty, self.empty_rows + 1, 0)
         start = (self.empty_rows >= self.settle) & (self.stats["regrasps"] < self.max_tries)
         self.open_left[start] = self.rows
@@ -65,7 +69,7 @@ class Regrasp:
 class AssistedGrasp:
     IDLE, APPROACH, CLOSE, HOLD = range(4)
 
-    def __init__(self, cube: str = "nearest", trigger: float = 0.5, release: float = 0.25, radius: float = 0.08,
+    def __init__(self, cube: str = "nearest", trigger: float = 0.25, release: float = 0.1, radius: float = 0.08,
                  max_assists: int = 3, approach_rows: int = 30, close_rows: int = 4, step: float = 0.015,
                  yaw_step: float = 0.3, tol: float = 0.006, yaw_tol: float = 0.08, hover: float = 0.06):
         if cube not in ("nearest", "top"):
@@ -82,6 +86,7 @@ class AssistedGrasp:
         self.rows = np.zeros(n, np.int64)
         self.target_cube = np.full(n, -1, np.int64)
         self.stats = {k: np.zeros(n, np.int64) for k in ("assists", "assists_top", "assists_reached")}
+        self.stats["close_dist_mm"] = np.full(n, -1, np.int64)
 
     # ------------------------------------------------------------------ geometry
     def _ik(self, env, pos, yaw, q_arm):
@@ -123,8 +128,11 @@ class AssistedGrasp:
         st = self.stats
         for w in np.where(env.live)[0]:
             cmd = float(target[w, 6])
-            if self.phase[w] == self.IDLE:
-                if cmd >= self.trigger and q[w, 6] < OPEN_ENOUGH and st["assists"][w] < self.max_assists:
+            if self.phase[w] == self.IDLE and cmd >= self.trigger:
+                if st["close_dist_mm"][w] < 0 and on_table[w].any():
+                    d3 = np.linalg.norm(cubes[w, :, :3] - pinch[w], axis=1)
+                    st["close_dist_mm"][w] = int(round(1000 * np.min(np.where(on_table[w], d3, np.inf))))
+                if st["assists"][w] < self.max_assists and on_table[w].any():
                     dist = np.linalg.norm(cubes[w, :, :2] - pinch[w, :2], axis=1)
                     if self.cube == "top":
                         c = int(env.top_idx[w])

@@ -45,7 +45,10 @@ LIFT_FULL, NEAR_FAR = 0.05, 0.15  # m: progress() saturates the lift at 5 cm; "o
 #   pad_force_max         largest right-pad external force norm, N
 #   lift_max              largest rise of either cube above its start height, m
 #   contact_steps         control steps with right-pad force > CONTACT_N
-DIAG_KEYS = ("grip_cmd_max", "grip_cmd_contact_max", "grip_meas_max", "pad_force_max", "lift_max", "contact_steps")
+#   grip_meas_lift        largest measured closure while a cube is lifted >= 2 cm and the pad pushes on something
+#                         (the closure of a real grasp; 0 if nothing was lifted)
+DIAG_KEYS = ("grip_cmd_max", "grip_cmd_contact_max", "grip_meas_max", "pad_force_max", "lift_max", "contact_steps",
+             "grip_meas_lift")
 CONTACT_N = 1.0
 
 
@@ -255,7 +258,7 @@ class ColoredStackEnv:
         touching = live & (pad > CONTACT_N)
         for key, value, mask in (("grip_cmd_max", self._cmd, live), ("grip_cmd_contact_max", self._cmd, touching),
                                  ("grip_meas_max", meas, live), ("pad_force_max", pad, live),
-                                 ("lift_max", lift, live)):
+                                 ("lift_max", lift, live), ("grip_meas_lift", meas, touching & (lift >= 0.02))):
             d[key] = np.where(mask, np.maximum(d[key], value), d[key])
         d["contact_steps"] += touching
 

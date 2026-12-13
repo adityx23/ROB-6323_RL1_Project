@@ -211,7 +211,7 @@ def cmd_grip(a):
     """Per policy: success, stacked, cube lifted >= 2 cm, and grip diagnostics (rows from runs with env.diag)."""
     rows = [json.loads(line) for line in open(pathlib.Path(a.out) / "results.jsonl")]
     cols = ("grip_cmd_max", "grip_cmd_contact_max", "grip_meas_max", "pad_force_max", "contact_steps",
-            "regrasps", "assists", "assists_top", "assists_reached")
+            "grip_meas_lift", "regrasps", "assists", "assists_top", "assists_reached")
     print(f"| policy | episodes | success | stacked | lifted 2 cm | " + " | ".join(f"mean {c}" for c in cols) + " |")
     print("|---" * (5 + len(cols)) + "|")
     for name in a.names:
@@ -220,9 +220,19 @@ def cmd_grip(a):
             print(f"| {name} | 0 | | | | " + " | " * len(cols))
             continue
         mean = lambda k: np.mean([r[k] for r in rs]) if all(k in r for r in rs) else float("nan")
+        held = [r["grip_meas_lift"] for r in rs if r.get("grip_meas_lift", 0) > 0]
+        dists = [r["close_dist_mm"] for r in rs if r.get("close_dist_mm", -1) >= 0]
         lifted = np.mean([r["lift_max"] >= 0.02 for r in rs]) if all("lift_max" in r for r in rs) else float("nan")
         print(f"| {name} | {len(rs)} | {mean('success'):.1%} | {mean('stacked'):.1%} | {lifted:.1%} | "
               + " | ".join(f"{mean(c):.3g}" for c in cols) + " |")
+        if held:
+            print(f"|   {name}: closure while holding a lifted cube, median {np.median(held):.2f} "
+                  f"(range {min(held):.2f}-{max(held):.2f}, {len(held)} episodes)")
+        if dists:
+            q = np.percentile(dists, [25, 50, 75])
+            print(f"|   {name}: gripper-to-nearest-cube distance when ACT starts to close, mm: median {q[1]:.0f} "
+                  f"(quartiles {q[0]:.0f}-{q[2]:.0f}), within 1 cm {np.mean(np.array(dists) <= 10):.0%}, "
+                  f"{len(dists)} episodes")
 
 
 def main():
@@ -244,12 +254,13 @@ def main():
     r.add_argument("--gripper-close", type=float, help="ACT gripper target that latches the gripper fully closed")
     r.add_argument("--gripper-open", type=float, help="ACT gripper target that releases the latch (default close/2)")
     r.add_argument("--regrasp", action="store_true", help="reopen the gripper after it closes on nothing")
-    r.add_argument("--regrasp-closed", type=float, default=0.9, help="measured closure that counts as an empty close")
+    r.add_argument("--regrasp-closed", type=float, default=0.45,
+                   help="measured closure that counts as an empty close (a cube stops the fingers before it)")
     r.add_argument("--regrasp-rows", type=int, default=10, help="chunk rows to hold the gripper open")
     r.add_argument("--regrasp-max", type=int, default=3, help="re-grasps per episode")
     r.add_argument("--assist", action="store_true", help="DIAGNOSTIC: IK-assisted grasp with the true cube pose")
     r.add_argument("--assist-cube", choices=("nearest", "top"), default="nearest")
-    r.add_argument("--assist-trigger", type=float, default=0.5, help="ACT gripper target that starts the assist")
+    r.add_argument("--assist-trigger", type=float, default=0.25, help="ACT gripper target that starts the assist")
     r.add_argument("--assist-radius", type=float, default=0.08, help="max xy distance gripper-cube to assist, m")
     r.add_argument("--assist-max", type=int, default=3, help="assisted grasps per episode")
     c = sp.add_parser("compare")
