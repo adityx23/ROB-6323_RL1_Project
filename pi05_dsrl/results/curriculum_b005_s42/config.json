@@ -1,0 +1,10 @@
+{
+  "mode": "curriculum",
+  "beta": 0.05,
+  "steps": 5000,
+  "seed": 42,
+  "run": "curriculum_b005_s42",
+  "gamma": 0.99,
+  "tau": 0.005,
+  "beta_kl": 0.05
+}

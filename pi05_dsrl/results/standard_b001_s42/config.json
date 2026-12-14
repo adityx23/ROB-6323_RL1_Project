@@ -1,0 +1,10 @@
+{
+  "mode": "standard",
+  "beta": 0.01,
+  "steps": 5000,
+  "seed": 42,
+  "run": "standard_b001_s42",
+  "gamma": 0.99,
+  "tau": 0.005,
+  "beta_kl": 0.01
+}

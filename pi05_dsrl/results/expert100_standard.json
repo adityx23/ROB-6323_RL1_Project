@@ -1,0 +1,46 @@
+{
+  "standalone": {
+    "seen": {
+      "episodes": 60,
+      "success_pct": 51.67
+    },
+    "swap": {
+      "episodes": 20,
+      "success_pct": 50.0
+    },
+    "never": {
+      "episodes": 20,
+      "success_pct": 45.0
+    },
+    "ood": {
+      "episodes": 40,
+      "success_pct": 47.5
+    },
+    "all": {
+      "episodes": 100,
+      "success_pct": 50.0
+    }
+  },
+  "combined": {
+    "seen": {
+      "episodes": 60,
+      "success_pct": 78.33
+    },
+    "swap": {
+      "episodes": 20,
+      "success_pct": 80.0
+    },
+    "never": {
+      "episodes": 20,
+      "success_pct": 65.0
+    },
+    "ood": {
+      "episodes": 40,
+      "success_pct": 72.5
+    },
+    "all": {
+      "episodes": 100,
+      "success_pct": 76.0
+    }
+  }
+}

@@ -1,0 +1,1902 @@
+[
+  {
+    "seed": 2600000,
+    "pair": [
+      "red",
+      "blue"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600001,
+    "pair": [
+      "purple",
+      "red"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600002,
+    "pair": [
+      "yellow",
+      "green"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600003,
+    "pair": [
+      "yellow",
+      "purple"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600004,
+    "pair": [
+      "red",
+      "yellow"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600005,
+    "pair": [
+      "blue",
+      "green"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600006,
+    "pair": [
+      "blue",
+      "purple"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600007,
+    "pair": [
+      "green",
+      "purple"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600008,
+    "pair": [
+      "yellow",
+      "red"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600009,
+    "pair": [
+      "green",
+      "blue"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600010,
+    "pair": [
+      "purple",
+      "blue"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600011,
+    "pair": [
+      "purple",
+      "green"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600012,
+    "pair": [
+      "blue",
+      "red"
+    ],
+    "top_idx": 0,
+    "group": "swap",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600013,
+    "pair": [
+      "red",
+      "purple"
+    ],
+    "top_idx": 1,
+    "group": "swap",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600014,
+    "pair": [
+      "green",
+      "yellow"
+    ],
+    "top_idx": 0,
+    "group": "swap",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": false,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600015,
+    "pair": [
+      "purple",
+      "yellow"
+    ],
+    "top_idx": 1,
+    "group": "swap",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600016,
+    "pair": [
+      "red",
+      "green"
+    ],
+    "top_idx": 0,
+    "group": "never",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600017,
+    "pair": [
+      "green",
+      "red"
+    ],
+    "top_idx": 1,
+    "group": "never",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": false,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600018,
+    "pair": [
+      "blue",
+      "yellow"
+    ],
+    "top_idx": 0,
+    "group": "never",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600019,
+    "pair": [
+      "yellow",
+      "blue"
+    ],
+    "top_idx": 1,
+    "group": "never",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600020,
+    "pair": [
+      "red",
+      "blue"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": false,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600021,
+    "pair": [
+      "purple",
+      "red"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600022,
+    "pair": [
+      "yellow",
+      "green"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": false,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600023,
+    "pair": [
+      "yellow",
+      "purple"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600024,
+    "pair": [
+      "red",
+      "yellow"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600025,
+    "pair": [
+      "blue",
+      "green"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600026,
+    "pair": [
+      "blue",
+      "purple"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600027,
+    "pair": [
+      "green",
+      "purple"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600028,
+    "pair": [
+      "yellow",
+      "red"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600029,
+    "pair": [
+      "green",
+      "blue"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": false,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600030,
+    "pair": [
+      "purple",
+      "blue"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600031,
+    "pair": [
+      "purple",
+      "green"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600032,
+    "pair": [
+      "blue",
+      "red"
+    ],
+    "top_idx": 1,
+    "group": "swap",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600033,
+    "pair": [
+      "red",
+      "purple"
+    ],
+    "top_idx": 0,
+    "group": "swap",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600034,
+    "pair": [
+      "green",
+      "yellow"
+    ],
+    "top_idx": 1,
+    "group": "swap",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600035,
+    "pair": [
+      "purple",
+      "yellow"
+    ],
+    "top_idx": 0,
+    "group": "swap",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": true,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600036,
+    "pair": [
+      "red",
+      "green"
+    ],
+    "top_idx": 1,
+    "group": "never",
+    "frozen_vla": true,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600037,
+    "pair": [
+      "green",
+      "red"
+    ],
+    "top_idx": 0,
+    "group": "never",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": true,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600038,
+    "pair": [
+      "blue",
+      "yellow"
+    ],
+    "top_idx": 1,
+    "group": "never",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600039,
+    "pair": [
+      "yellow",
+      "blue"
+    ],
+    "top_idx": 0,
+    "group": "never",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600040,
+    "pair": [
+      "red",
+      "blue"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600041,
+    "pair": [
+      "purple",
+      "red"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600042,
+    "pair": [
+      "yellow",
+      "green"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600043,
+    "pair": [
+      "yellow",
+      "purple"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600044,
+    "pair": [
+      "red",
+      "yellow"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600045,
+    "pair": [
+      "blue",
+      "green"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600046,
+    "pair": [
+      "blue",
+      "purple"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600047,
+    "pair": [
+      "green",
+      "purple"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600048,
+    "pair": [
+      "yellow",
+      "red"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600049,
+    "pair": [
+      "green",
+      "blue"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600050,
+    "pair": [
+      "purple",
+      "blue"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": false,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600051,
+    "pair": [
+      "purple",
+      "green"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600052,
+    "pair": [
+      "blue",
+      "red"
+    ],
+    "top_idx": 0,
+    "group": "swap",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600053,
+    "pair": [
+      "red",
+      "purple"
+    ],
+    "top_idx": 1,
+    "group": "swap",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600054,
+    "pair": [
+      "green",
+      "yellow"
+    ],
+    "top_idx": 0,
+    "group": "swap",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600055,
+    "pair": [
+      "purple",
+      "yellow"
+    ],
+    "top_idx": 1,
+    "group": "swap",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600056,
+    "pair": [
+      "red",
+      "green"
+    ],
+    "top_idx": 0,
+    "group": "never",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600057,
+    "pair": [
+      "green",
+      "red"
+    ],
+    "top_idx": 1,
+    "group": "never",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600058,
+    "pair": [
+      "blue",
+      "yellow"
+    ],
+    "top_idx": 0,
+    "group": "never",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": false,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600059,
+    "pair": [
+      "yellow",
+      "blue"
+    ],
+    "top_idx": 1,
+    "group": "never",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600060,
+    "pair": [
+      "red",
+      "blue"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600061,
+    "pair": [
+      "purple",
+      "red"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600062,
+    "pair": [
+      "yellow",
+      "green"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600063,
+    "pair": [
+      "yellow",
+      "purple"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600064,
+    "pair": [
+      "red",
+      "yellow"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600065,
+    "pair": [
+      "blue",
+      "green"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600066,
+    "pair": [
+      "blue",
+      "purple"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600067,
+    "pair": [
+      "green",
+      "purple"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": false,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600068,
+    "pair": [
+      "yellow",
+      "red"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600069,
+    "pair": [
+      "green",
+      "blue"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600070,
+    "pair": [
+      "purple",
+      "blue"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600071,
+    "pair": [
+      "purple",
+      "green"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600072,
+    "pair": [
+      "blue",
+      "red"
+    ],
+    "top_idx": 1,
+    "group": "swap",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600073,
+    "pair": [
+      "red",
+      "purple"
+    ],
+    "top_idx": 0,
+    "group": "swap",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600074,
+    "pair": [
+      "green",
+      "yellow"
+    ],
+    "top_idx": 1,
+    "group": "swap",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600075,
+    "pair": [
+      "purple",
+      "yellow"
+    ],
+    "top_idx": 0,
+    "group": "swap",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600076,
+    "pair": [
+      "red",
+      "green"
+    ],
+    "top_idx": 1,
+    "group": "never",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600077,
+    "pair": [
+      "green",
+      "red"
+    ],
+    "top_idx": 0,
+    "group": "never",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": false,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600078,
+    "pair": [
+      "blue",
+      "yellow"
+    ],
+    "top_idx": 1,
+    "group": "never",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600079,
+    "pair": [
+      "yellow",
+      "blue"
+    ],
+    "top_idx": 0,
+    "group": "never",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600080,
+    "pair": [
+      "red",
+      "blue"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600081,
+    "pair": [
+      "purple",
+      "red"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600082,
+    "pair": [
+      "yellow",
+      "green"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": false,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600083,
+    "pair": [
+      "yellow",
+      "purple"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600084,
+    "pair": [
+      "red",
+      "yellow"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600085,
+    "pair": [
+      "blue",
+      "green"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600086,
+    "pair": [
+      "blue",
+      "purple"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": false,
+    "dsrl_beta005": true,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600087,
+    "pair": [
+      "green",
+      "purple"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600088,
+    "pair": [
+      "yellow",
+      "red"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600089,
+    "pair": [
+      "green",
+      "blue"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600090,
+    "pair": [
+      "purple",
+      "blue"
+    ],
+    "top_idx": 0,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": false,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600091,
+    "pair": [
+      "purple",
+      "green"
+    ],
+    "top_idx": 1,
+    "group": "seen",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600092,
+    "pair": [
+      "blue",
+      "red"
+    ],
+    "top_idx": 0,
+    "group": "swap",
+    "frozen_vla": true,
+    "original_dsrl": false,
+    "dsrl_beta001": false,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600093,
+    "pair": [
+      "red",
+      "purple"
+    ],
+    "top_idx": 1,
+    "group": "swap",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600094,
+    "pair": [
+      "green",
+      "yellow"
+    ],
+    "top_idx": 0,
+    "group": "swap",
+    "frozen_vla": true,
+    "original_dsrl": false,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": false,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600095,
+    "pair": [
+      "purple",
+      "yellow"
+    ],
+    "top_idx": 1,
+    "group": "swap",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": false,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": false,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600096,
+    "pair": [
+      "red",
+      "green"
+    ],
+    "top_idx": 0,
+    "group": "never",
+    "frozen_vla": true,
+    "original_dsrl": false,
+    "dsrl_beta001": true,
+    "dsrl_beta005": false,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": false
+  },
+  {
+    "seed": 2600097,
+    "pair": [
+      "green",
+      "red"
+    ],
+    "top_idx": 1,
+    "group": "never",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": false,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": false,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600098,
+    "pair": [
+      "blue",
+      "yellow"
+    ],
+    "top_idx": 0,
+    "group": "never",
+    "frozen_vla": true,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": true,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  },
+  {
+    "seed": 2600099,
+    "pair": [
+      "yellow",
+      "blue"
+    ],
+    "top_idx": 1,
+    "group": "never",
+    "frozen_vla": false,
+    "original_dsrl": true,
+    "dsrl_beta001": true,
+    "dsrl_beta005": true,
+    "dsrl_beta010": true,
+    "dsrl_curriculum": true,
+    "expert_standard": false,
+    "expert_rc": true,
+    "expert_standard_dsrl": true,
+    "expert_rc_dsrl": true
+  }
+]
