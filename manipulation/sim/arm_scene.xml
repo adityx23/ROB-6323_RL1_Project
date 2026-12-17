@@ -1,0 +1,54 @@
+<mujoco model="RoboCup ARM tabletop">
+  <include file="../assets/mujoco_menagerie/universal_robots_ur5e/ur5e.xml"/>
+  <option timestep="0.002" integrator="implicitfast" gravity="0 0 -9.81" cone="elliptic" impratio="10"/>
+  <size njmax="3000" nconmax="700"/>
+  <visual>
+    <headlight diffuse="0.7 0.7 0.7" ambient="0.25 0.25 0.25" specular="0.1 0.1 0.1"/>
+    <quality shadowsize="2048" offsamples="4"/>
+    <map znear="0.01" zfar="10"/>
+    <global azimuth="135" elevation="-25"/>
+  </visual>
+  <asset>
+    <texture name="floor_tex" type="2d" builtin="checker" width="512" height="512" rgb1="0.22 0.24 0.27" rgb2="0.28 0.30 0.33"/>
+    <material name="floor_mat" texture="floor_tex" texrepeat="4 4" reflectance="0.05"/>
+    <material name="table_mat" rgba="0.64 0.67 0.70 1"/>
+  </asset>
+  <worldbody>
+    <light name="key" pos="0.2 -0.4 1.8" dir="-0.1 0.2 -1" directional="true" diffuse="0.85 0.82 0.75"/>
+    <geom name="floor" type="plane" size="3 3 0.1" material="floor_mat"/>
+    <camera name="overview" pos="1.35 -1.35 1.7" xyaxes="0.707 0.707 0 -0.48 0.48 0.73" fovy="52"/>
+    <camera name="operator_view" pos="-0.2 -1.7 1.5" xyaxes="0.98 0.20 0 -0.15 0.73 0.67" fovy="60"/>
+
+    <body name="table" pos="0.62 0 0.70">
+      <geom name="table_top" type="box" size="0.50 0.56 0.035" material="table_mat"/>
+      <geom name="leg_1" type="box" pos="-0.43 -0.48 -0.23" size="0.035 0.035 0.23" rgba="0.32 0.34 0.37 1"/>
+      <geom name="leg_2" type="box" pos="-0.43 0.48 -0.23" size="0.035 0.035 0.23" rgba="0.32 0.34 0.37 1"/>
+      <geom name="leg_3" type="box" pos="0.43 -0.48 -0.23" size="0.035 0.035 0.23" rgba="0.32 0.34 0.37 1"/>
+      <geom name="leg_4" type="box" pos="0.43 0.48 -0.23" size="0.035 0.035 0.23" rgba="0.32 0.34 0.37 1"/>
+    </body>
+
+    <body name="green_bin" pos="0.28 -0.40 0.77">
+      <geom name="green_bin_floor" type="box" size="0.13 0.13 0.012" rgba="0.10 0.48 0.15 1"/>
+      <geom name="green_bin_back" type="box" pos="0.12 0 0.07" size="0.012 0.13 0.07" rgba="0.10 0.48 0.15 1"/>
+      <geom name="green_bin_left" type="box" pos="0 0.12 0.07" size="0.13 0.012 0.07" rgba="0.10 0.48 0.15 1"/>
+      <geom name="green_bin_right" type="box" pos="0 -0.12 0.07" size="0.13 0.012 0.07" rgba="0.10 0.48 0.15 1"/>
+    </body>
+    <body name="blue_bin" pos="0.28 0.40 0.77">
+      <geom name="blue_bin_floor" type="box" size="0.13 0.13 0.012" rgba="0.10 0.25 0.65 1"/>
+      <geom name="blue_bin_back" type="box" pos="0.12 0 0.07" size="0.012 0.13 0.07" rgba="0.10 0.25 0.65 1"/>
+      <geom name="blue_bin_left" type="box" pos="0 0.12 0.07" size="0.13 0.012 0.07" rgba="0.10 0.25 0.65 1"/>
+      <geom name="blue_bin_right" type="box" pos="0 -0.12 0.07" size="0.13 0.012 0.07" rgba="0.10 0.25 0.65 1"/>
+    </body>
+
+    <body name="green_can" pos="0.52 -0.17 0.815">
+      <freejoint name="green_can_free"/>
+      <geom name="green_can_geom" type="cylinder" size="0.034 0.075" mass="0.22" rgba="0.12 0.63 0.22 1"/>
+    </body>
+    <body name="blue_bottle" pos="0.78 0.12 0.83">
+      <freejoint name="blue_bottle_free"/>
+      <geom name="bottle_body" type="cylinder" size="0.038 0.065" mass="0.18" rgba="0.12 0.32 0.86 1"/>
+      <geom name="bottle_neck" type="cylinder" pos="0 0 0.078" size="0.018 0.025" mass="0.02" rgba="0.12 0.32 0.86 1"/>
+      <geom name="bottle_cap" type="cylinder" pos="0 0 0.105" size="0.02 0.008" mass="0.01" rgba="0.08 0.16 0.50 1"/>
+    </body>
+  </worldbody>
+</mujoco>

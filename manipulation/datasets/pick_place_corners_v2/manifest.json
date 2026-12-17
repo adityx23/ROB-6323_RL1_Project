@@ -1,0 +1,147 @@
+{
+  "dataset": "MuJoCo UR5e fresh scripted corner-start demonstrations",
+  "version": 2,
+  "start_square_side_m": 0.1,
+  "start_offsets_from_black_center_m": [
+    [
+      -0.05,
+      -0.05
+    ],
+    [
+      -0.05,
+      0.05
+    ],
+    [
+      0.05,
+      -0.05
+    ],
+    [
+      0.05,
+      0.05
+    ]
+  ],
+  "colors_and_targets": {
+    "red": "red",
+    "blue": "blue"
+  },
+  "source": "Collected from fresh MuJoCo scenes; no episodes imported from pick_place_v1.",
+  "camera_names": [
+    "observer_overview",
+    "observer_side",
+    "gripper_robot_rgbd"
+  ],
+  "episodes": [
+    {
+      "name": "red_minus_x_minus_y_to_red",
+      "file": "red_minus_x_minus_y_to_red.npz",
+      "cube_color": "red",
+      "pick_offset_from_black_center_xy_m": [
+        -0.05,
+        -0.05
+      ],
+      "place_area": "red",
+      "sample_count": 201,
+      "placement_error_m": 0.011668098261473182,
+      "duration_s": 15.699999809265137,
+      "size_bytes": 4031762
+    },
+    {
+      "name": "red_minus_x_plus_y_to_red",
+      "file": "red_minus_x_plus_y_to_red.npz",
+      "cube_color": "red",
+      "pick_offset_from_black_center_xy_m": [
+        -0.05,
+        0.05
+      ],
+      "place_area": "red",
+      "sample_count": 201,
+      "placement_error_m": 0.01188640118727566,
+      "duration_s": 15.699999809265137,
+      "size_bytes": 4008193
+    },
+    {
+      "name": "red_plus_x_minus_y_to_red",
+      "file": "red_plus_x_minus_y_to_red.npz",
+      "cube_color": "red",
+      "pick_offset_from_black_center_xy_m": [
+        0.05,
+        -0.05
+      ],
+      "place_area": "red",
+      "sample_count": 207,
+      "placement_error_m": 0.012129435698176328,
+      "duration_s": 16.18000030517578,
+      "size_bytes": 4118006
+    },
+    {
+      "name": "red_plus_x_plus_y_to_red",
+      "file": "red_plus_x_plus_y_to_red.npz",
+      "cube_color": "red",
+      "pick_offset_from_black_center_xy_m": [
+        0.05,
+        0.05
+      ],
+      "place_area": "red",
+      "sample_count": 208,
+      "placement_error_m": 0.012589084687795678,
+      "duration_s": 16.260000228881836,
+      "size_bytes": 4107942
+    },
+    {
+      "name": "blue_minus_x_minus_y_to_blue",
+      "file": "blue_minus_x_minus_y_to_blue.npz",
+      "cube_color": "blue",
+      "pick_offset_from_black_center_xy_m": [
+        -0.05,
+        -0.05
+      ],
+      "place_area": "blue",
+      "sample_count": 189,
+      "placement_error_m": 0.009430634502424467,
+      "duration_s": 14.739999771118164,
+      "size_bytes": 3573239
+    },
+    {
+      "name": "blue_minus_x_plus_y_to_blue",
+      "file": "blue_minus_x_plus_y_to_blue.npz",
+      "cube_color": "blue",
+      "pick_offset_from_black_center_xy_m": [
+        -0.05,
+        0.05
+      ],
+      "place_area": "blue",
+      "sample_count": 181,
+      "placement_error_m": 0.009544821203812545,
+      "duration_s": 14.100000381469727,
+      "size_bytes": 3400254
+    },
+    {
+      "name": "blue_plus_x_minus_y_to_blue",
+      "file": "blue_plus_x_minus_y_to_blue.npz",
+      "cube_color": "blue",
+      "pick_offset_from_black_center_xy_m": [
+        0.05,
+        -0.05
+      ],
+      "place_area": "blue",
+      "sample_count": 195,
+      "placement_error_m": 0.009757509773511202,
+      "duration_s": 15.220000267028809,
+      "size_bytes": 3651378
+    },
+    {
+      "name": "blue_plus_x_plus_y_to_blue",
+      "file": "blue_plus_x_plus_y_to_blue.npz",
+      "cube_color": "blue",
+      "pick_offset_from_black_center_xy_m": [
+        0.05,
+        0.05
+      ],
+      "place_area": "blue",
+      "sample_count": 188,
+      "placement_error_m": 0.010005945139262413,
+      "duration_s": 14.65999984741211,
+      "size_bytes": 3494519
+    }
+  ]
+}

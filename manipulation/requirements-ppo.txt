@@ -1,0 +1,4 @@
+# PPO implementation and progress logging for sim/train_ppo.py.
+# Stable-Baselines3 2.7.1 supports Python 3.9+, PyTorch 2.3+, and Gymnasium 1.2.
+stable-baselines3==2.7.1
+tensorboard>=2.14,<3

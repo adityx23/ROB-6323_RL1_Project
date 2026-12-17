@@ -1,0 +1,87 @@
+{
+  "episodes": 200,
+  "fresh_policy": true,
+  "resume_from_residual": null,
+  "act_checkpoint": "./checkpoints/act_puck_launch_3demo_100ep/policy_epoch_060.pt",
+  "act_device": "auto",
+  "ppo_device": "cpu",
+  "n_envs": 2,
+  "max_episode_steps": 100,
+  "control_rate_hz": 12.5,
+  "episode_duration_s": 8.0,
+  "random_puck_start_x_m": -0.02,
+  "random_puck_start_y_range_m": [
+    -0.22,
+    0.22
+  ],
+  "seed": 20261208,
+  "action": {
+    "dimensions": 6,
+    "meaning": "joint corrections added to frozen ACT's absolute position targets; ACT gripper command passes through",
+    "joint_correction_cap_rad": 0.078125,
+    "joint_multiplier": 1.3,
+    "clip_rule": "clip(action * multiplier * cap, -cap, +cap)"
+  },
+  "reward": {
+    "terms": [
+      "directional XY pinch-center-to-puck-center distance progress",
+      "directional puck-center-to-goal-rectangle XY distance progress",
+      "one-time bonus at first puck-center overlap with goal rectangle",
+      "downward pinch-point Z progress while pinch XY is inside puck footprint",
+      "one-time bonus on first physical robot-puck contact"
+    ],
+    "formula": "r_t = w_align*(d_pinch_puck_xy(t-1)-d_pinch_puck_xy(t)) + w_goal*(d_puck_goal_rect_xy(t-1)-d_puck_goal_rect_xy(t)) + b_goal*I(first goal overlap) + w_z*(abs(pinch_z(t-1)-puck_top_z(t-1))-abs(pinch_z(t)-puck_top_z(t)))*I(pinch XY inside puck bounds at both states) + b_contact*I(first robot-puck contact)",
+    "weights": {
+      "pinch_puck_progress_per_m": 20.0,
+      "puck_goal_progress_per_m": 20.0,
+      "one_time_goal_overlap_bonus": 10.0,
+      "gated_downward_z_progress_per_m": 40.0,
+      "one_time_robot_puck_contact_bonus": 10.0
+    },
+    "distance_definitions": {
+      "pinch_to_puck": "Euclidean XY distance between gripper pinch center (attachment site offset 15.58 cm along downward tool axis) and puck center",
+      "puck_to_goal": "Euclidean XY distance from puck center to nearest point of goal rectangle x=[0.755,0.805], y=[-0.15,0.15]; zero inside"
+    },
+    "progress_is_signed": true,
+    "goal_overlap_bonus_paid_once": true,
+    "pick_z_progress_gate": "pinch point XY within puck radius (4.5 cm) in both consecutive states",
+    "pick_z_target": "puck top surface: puck center z plus puck half-height",
+    "pick_z_progress_is_signed_error_reduction": true,
+    "robot_puck_contact_detection": "MuJoCo contact pair between puck_geom and any UR5e/Robotiq robot geom",
+    "robot_puck_contact_bonus_paid_once": true,
+    "goal_overlap_definition": "puck center inside goal rectangle",
+    "goal_entry_terminates_episode": false
+  },
+  "ppo": {
+    "algorithm": "Stable-Baselines3 PPO",
+    "learning_rate": 0.0003,
+    "n_steps_per_env": 256,
+    "batch_size": 128,
+    "epochs_per_update": 5,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "entropy_coefficient": 0.001,
+    "value_coefficient": 0.5,
+    "network": {
+      "policy": [
+        128,
+        128
+      ],
+      "value": [
+        128,
+        128
+      ]
+    }
+  },
+  "checkpoint_every_episodes": 50,
+  "paired_eval_every_episodes": 50,
+  "paired_eval_y_starts_m": [
+    -0.22,
+    -0.11,
+    0.0,
+    0.11,
+    0.22
+  ],
+  "paired_eval_rollouts_per_checkpoint": 10
+}

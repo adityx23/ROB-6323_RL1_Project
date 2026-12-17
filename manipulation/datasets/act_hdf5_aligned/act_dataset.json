@@ -1,0 +1,58 @@
+{
+  "format": "original_ACT_HDF5",
+  "episode_count": 6,
+  "dataset_dir": "./datasets/act_hdf5_aligned",
+  "episode_order": [
+    {
+      "source": "red_center_to_red",
+      "file": "episode_0.hdf5",
+      "sample_count": 202,
+      "source_dataset": "single"
+    },
+    {
+      "source": "red_plus_y_to_red",
+      "file": "episode_1.hdf5",
+      "sample_count": 208,
+      "source_dataset": "single"
+    },
+    {
+      "source": "red_minus_y_to_red",
+      "file": "episode_2.hdf5",
+      "sample_count": 205,
+      "source_dataset": "single"
+    },
+    {
+      "source": "blue_center_to_blue",
+      "file": "episode_3.hdf5",
+      "sample_count": 186,
+      "source_dataset": "single"
+    },
+    {
+      "source": "blue_plus_y_to_blue",
+      "file": "episode_4.hdf5",
+      "sample_count": 178,
+      "source_dataset": "single"
+    },
+    {
+      "source": "blue_minus_y_to_blue",
+      "file": "episode_5.hdf5",
+      "sample_count": 203,
+      "source_dataset": "single"
+    }
+  ],
+  "gripper_observation": "previous command, open at episode reset",
+  "action_timing": "source row t+1 drives interval after observation t",
+  "camera_names": [
+    "front",
+    "side",
+    "wrist"
+  ],
+  "image_shape": [
+    128,
+    128,
+    3
+  ],
+  "state_dim": 7,
+  "action_dim": 7,
+  "episode_len_max": 208
+}

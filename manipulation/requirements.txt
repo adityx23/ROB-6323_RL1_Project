@@ -1,0 +1,10 @@
+# Python 3.10. Install the desired PyTorch build first, as described in README.md.
+torch==2.5.1
+torchvision==0.20.1
+mujoco==3.17.0
+numpy==2.2.6
+scipy==1.15.3
+gymnasium==1.2.2
+pillow>=10,<12
+-r requirements-act.txt
+-r requirements-ppo.txt

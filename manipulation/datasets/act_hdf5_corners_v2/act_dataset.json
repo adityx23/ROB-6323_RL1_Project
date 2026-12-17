@@ -1,0 +1,52 @@
+{
+  "format": "original_ACT_HDF5",
+  "episode_count": 8,
+  "dataset_dir": "./datasets/act_hdf5_corners_v2",
+  "episode_order": [
+    {
+      "source": "red_minus_x_minus_y_to_red",
+      "file": "episode_0.hdf5"
+    },
+    {
+      "source": "red_minus_x_plus_y_to_red",
+      "file": "episode_1.hdf5"
+    },
+    {
+      "source": "red_plus_x_minus_y_to_red",
+      "file": "episode_2.hdf5"
+    },
+    {
+      "source": "red_plus_x_plus_y_to_red",
+      "file": "episode_3.hdf5"
+    },
+    {
+      "source": "blue_minus_x_minus_y_to_blue",
+      "file": "episode_4.hdf5"
+    },
+    {
+      "source": "blue_minus_x_plus_y_to_blue",
+      "file": "episode_5.hdf5"
+    },
+    {
+      "source": "blue_plus_x_minus_y_to_blue",
+      "file": "episode_6.hdf5"
+    },
+    {
+      "source": "blue_plus_x_plus_y_to_blue",
+      "file": "episode_7.hdf5"
+    }
+  ],
+  "camera_names": [
+    "front",
+    "side",
+    "wrist"
+  ],
+  "image_shape": [
+    128,
+    128,
+    3
+  ],
+  "state_dim": 7,
+  "action_dim": 7,
+  "episode_len_max": 208
+}

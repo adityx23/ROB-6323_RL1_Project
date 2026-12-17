@@ -1,0 +1,90 @@
+{
+  "dataset": "MuJoCo UR5e scripted pick-and-place demonstrations",
+  "version": 1,
+  "episodes": [
+    {
+      "name": "red_center_to_red",
+      "file": "red_center_to_red.npz",
+      "cube_color": "red",
+      "pick_world_xy_m": [
+        0.0,
+        0.0
+      ],
+      "place_area": "red",
+      "sample_count": 203,
+      "placement_error_m": 0.012256196071529462,
+      "duration_s": 15.859999656677246,
+      "size_bytes": 4029349
+    },
+    {
+      "name": "red_plus_y_to_red",
+      "file": "red_plus_y_to_red.npz",
+      "cube_color": "red",
+      "pick_world_xy_m": [
+        0.0,
+        0.18
+      ],
+      "place_area": "red",
+      "sample_count": 209,
+      "placement_error_m": 0.012484175221957007,
+      "duration_s": 16.34000015258789,
+      "size_bytes": 4094588
+    },
+    {
+      "name": "red_minus_y_to_red",
+      "file": "red_minus_y_to_red.npz",
+      "cube_color": "red",
+      "pick_world_xy_m": [
+        0.0,
+        -0.18
+      ],
+      "place_area": "red",
+      "sample_count": 206,
+      "placement_error_m": 0.011172507693404596,
+      "duration_s": 16.100000381469727,
+      "size_bytes": 4156571
+    },
+    {
+      "name": "blue_center_to_blue",
+      "file": "blue_center_to_blue.npz",
+      "cube_color": "light_blue",
+      "pick_world_xy_m": [
+        0.0,
+        0.0
+      ],
+      "place_area": "blue",
+      "sample_count": 187,
+      "placement_error_m": 0.009805415404512925,
+      "duration_s": 14.579999923706055,
+      "size_bytes": 3492299
+    },
+    {
+      "name": "blue_plus_y_to_blue",
+      "file": "blue_plus_y_to_blue.npz",
+      "cube_color": "light_blue",
+      "pick_world_xy_m": [
+        0.0,
+        0.18
+      ],
+      "place_area": "blue",
+      "sample_count": 179,
+      "placement_error_m": 0.009800893702310064,
+      "duration_s": 13.9399995803833,
+      "size_bytes": 3322939
+    },
+    {
+      "name": "blue_minus_y_to_blue",
+      "file": "blue_minus_y_to_blue.npz",
+      "cube_color": "light_blue",
+      "pick_world_xy_m": [
+        0.0,
+        -0.18
+      ],
+      "place_area": "blue",
+      "sample_count": 204,
+      "placement_error_m": 0.009258451061601168,
+      "duration_s": 15.9399995803833,
+      "size_bytes": 3878128
+    }
+  ]
+}

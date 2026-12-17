@@ -1,0 +1,80 @@
+{
+  "format": "original_ACT_HDF5",
+  "dataset": "UR5e puck press-push-lift three-demo dataset",
+  "version": 1,
+  "episode_count": 3,
+  "dataset_dir": "./datasets/puck_launch_act_v1",
+  "episode_order": [
+    {
+      "source": "puck_center",
+      "file": "episode_0.hdf5",
+      "puck_start_world_xy_m": [
+        -0.019999999552965164,
+        0.0
+      ],
+      "sample_count": 72,
+      "duration_s": 5.721999999999592,
+      "goal_entry": true,
+      "max_puck_x_m": 0.97142251653648,
+      "size_bytes": 1696844
+    },
+    {
+      "source": "puck_plus22cm_y",
+      "file": "episode_1.hdf5",
+      "puck_start_world_xy_m": [
+        -0.019999999552965164,
+        0.2199999988079071
+      ],
+      "sample_count": 71,
+      "duration_s": 5.663999999999598,
+      "goal_entry": true,
+      "max_puck_x_m": 0.9709621124724035,
+      "size_bytes": 1593960
+    },
+    {
+      "source": "puck_minus22cm_y",
+      "file": "episode_2.hdf5",
+      "puck_start_world_xy_m": [
+        -0.019999999552965164,
+        -0.2199999988079071
+      ],
+      "sample_count": 79,
+      "duration_s": 6.309999999999527,
+      "goal_entry": true,
+      "max_puck_x_m": 0.9723692173260243,
+      "size_bytes": 1842104
+    }
+  ],
+  "action_timing": "source row t+1 drives interval after observation t",
+  "observation_state": "six measured joint positions in radians plus binary commanded gripper state at t",
+  "action_state": "six measured joint positions in radians plus binary commanded gripper state from observation t+1",
+  "camera_names": [
+    "front",
+    "side",
+    "wrist"
+  ],
+  "camera_mapping": {
+    "front": "puck_top",
+    "side": "observer_side",
+    "wrist": "gripper_robot_rgbd"
+  },
+  "image_shape": [
+    128,
+    128,
+    3
+  ],
+  "state_dim": 7,
+  "action_dim": 7,
+  "sampling_rate_hz": 12.5,
+  "episode_len_max": 79,
+  "goal_center_world_xy_m": [
+    0.78,
+    0.0
+  ],
+  "source_runs": [
+    "puck_launch_center_3view",
+    "puck_launch_plus22cm_y_3view",
+    "puck_launch_minus22cm_y_3view"
+  ],
+  "note": "Images and states were recollected synchronously by replaying the same scripted demos; videos alone do not contain state/action labels."
+}

@@ -1,0 +1,36 @@
+{
+  "dataset_dir": "./datasets/act_hdf5",
+  "output_dir": "checkpoints/act_ur5e_bs4_100ep_lossfix_ensemble",
+  "device": "cuda",
+  "epochs": 100,
+  "batch_size": 4,
+  "chunk_size": 16,
+  "hidden_dim": 256,
+  "feedforward_dim": 1024,
+  "heads": 4,
+  "encoder_layers": 2,
+  "decoder_layers": 3,
+  "dropout": 0.1,
+  "learning_rate": 0.0001,
+  "backbone_learning_rate": 1e-05,
+  "kl_weight": 10.0,
+  "seed": 0,
+  "steps_per_epoch": 0,
+  "pretrained_backbone": false,
+  "camera_names": [
+    "front",
+    "side",
+    "wrist"
+  ],
+  "state_dim": 7,
+  "action_dim": 7,
+  "train_episodes": [
+    "red_center_to_red",
+    "red_plus_y_to_red",
+    "red_minus_y_to_red",
+    "blue_center_to_blue",
+    "blue_plus_y_to_blue",
+    "blue_minus_y_to_blue"
+  ],
+  "model_parameters": 17656072
+}
