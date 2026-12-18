@@ -41,13 +41,14 @@ CLUSTERS = {
 CLUSTER = CLUSTERS[os.environ.get("LDR_CLUSTER", "hpc")]
 
 
-def get() -> C.TrainConfig:
+def get(*, inference_only=False) -> C.TrainConfig:
     cfg = ovn.get("pi05_ocbs")
+    # Upstream OpenPI can decode a fresh chunk without the fork's RTC training options.
+    rtc = {} if inference_only else dict(rtc_train_enabled=True, rtc_train_min_delay=0, rtc_train_max_delay=15)
     return dataclasses.replace(
         cfg, name=NAME, exp_name=os.environ.get("LDR_EXP", "run"),
         data=dataclasses.replace(cfg.data, repo_id="local/ocb_stack_3k"),
-        model=pi0_config.Pi0Config(pi05=True, action_horizon=H, discrete_state_input=False,
-                                   rtc_train_enabled=True, rtc_train_min_delay=0, rtc_train_max_delay=15),
+        model=pi0_config.Pi0Config(pi05=True, action_horizon=H, discrete_state_input=False, **rtc),
         batch_size=128, num_train_steps=STEPS, ema_decay=0.999,
         fsdp_devices=int(os.environ.get("LDR_FSDP", CLUSTER["fsdp_devices"])),
         num_workers=int(os.environ.get("LDR_WORKERS", CLUSTER["num_workers"])),
